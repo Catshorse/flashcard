@@ -2341,6 +2341,20 @@ function mergeBuiltInCards(){
    existing.front=c.front;existing.back=c.back;changed=true;
   }
  }
+ // 一次性恢复请求：酸碱代偿系数原卡，保留历史与原排期（仍有效时）。
+ const acidBase=state.cards.find(c=>c.id==='surg-general-063');
+ if(acidBase&&!acidBase.restoreRequest20261130AcidBase){
+  acidBase.restoreRequest20261130AcidBase=true;changed=true;
+  if(acidBase.status==='killed'||acidBase.status==='archived'){
+   const today=localDate();
+   acidBase.status='active';acidBase.archivedAt=null;acidBase.archiveReason=null;
+   if(daysFrom(acidBase.addedOn,today)>7||acidBase.completedStages.includes(7)){
+    acidBase.addedOn=today;acidBase.addedAt=nowText();acidBase.completedStages=[];acidBase.pendingExtras=[];delete acidBase.previewedOn;
+   }else if(!acidBase.pendingExtras.includes(today)){
+    acidBase.pendingExtras.push(today);
+   }
+  }
+ }
  if(changed)save();
 }
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.cards)&&parsed.cards.every(validateCard)){state={version:1,cards:parsed.cards};mergeBuiltInCards();return;}}}catch(e){storageOK=false;}
