@@ -2901,6 +2901,23 @@ function mergeBuiltInCards(){
    }
   }
  }
+ // 一次性误斩恢复：仅处理洋地黄中毒按心律失常类型选择治疗原卡。
+ const digoxin=state.cards.find(c=>c.id==='im-cardio-095');
+ if(digoxin&&!digoxin.restoreRequest20261203Digoxin095){
+  digoxin.restoreRequest20261203Digoxin095=true;changed=true;
+  if(digoxin.status==='killed'){
+   const today=localDate();
+   digoxin.status='active';digoxin.archivedAt=null;digoxin.archiveReason=null;
+   // 保留原D0、已完成阶段与历史；若已超出原周期，依原恢复规则重新排期。
+   if(daysFrom(digoxin.addedOn,today)>7||digoxin.completedStages.includes(7)){
+    digoxin.addedOn=today;digoxin.addedAt=nowText();digoxin.completedStages=[];digoxin.pendingExtras=[];delete digoxin.previewedOn;
+   }else{
+    const last=digoxin.history[digoxin.history.length-1];
+    if(last&&last.rating==='kill'&&Array.isArray(last.extra))digoxin.pendingExtras=[...new Set([...digoxin.pendingExtras,...last.extra])];
+    if(!baseDue(digoxin,today).length&&!digoxin.pendingExtras.includes(today))digoxin.pendingExtras.push(today);
+   }
+  }
+ }
  if(changed)save();
 }
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.cards)&&parsed.cards.every(validateCard)){state={version:1,cards:parsed.cards};mergeBuiltInCards();return;}}}catch(e){storageOK=false;}
