@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#101e37" />
-<title>内科学 · 循环系统 · 错题闪卡</title>
+<title>医学 · 错题闪卡</title>
 <style>
 :root{color-scheme:light;--navy:#172a46;--ink:#14233b;--muted:#65738a;--line:#dde5f0;--bg:#f4f7fc;--white:#fff;--teal:#087f72;--tealSoft:#e4f7f1;--red:#bf423b;--redSoft:#ffefed;--blue:#3664be;--blueSoft:#eaf0ff;--shadow:0 12px 30px rgba(34,52,88,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -22,11 +22,12 @@ form{display:grid;gap:11px}label{display:block;color:#3f526e;font-weight:700;fon
 </head>
 <body>
 <header class="hero"><div class="wrap">
- <div class="eyebrow">INTERNAL MEDICINE · CARDIOLOGY</div><h1>内科学 · 循环系统闪卡</h1>
+ <div class="eyebrow">MEDICINE · REVIEW</div><h1>医学 · 错题闪卡</h1>
  <p>添加当天 D0 即可在「今日复习」学习新卡；D1 / D3 / D7 定期复习，遗忘则加练，支持斩卡与离线备份。</p>
  <div class="meta"><span class="chip">只记核心知识点</span><span class="chip">本机自动保存</span><span class="chip">支持导出备份</span><span class="chip">按北京时间安排自然日</span></div>
 </div></header>
 <main class="wrap main">
+<div class="surface" style="padding:12px 16px"><div class="row"><label for="subjectFilter" style="margin:0">科目集合</label><select id="subjectFilter" aria-label="科目集合" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="all">全部科目</option><option value="im-cardio">内科学 · 循环系统</option><option value="surg-general">外科学</option><option value="im-digestive">内科学 · 消化系统</option><option value="physiology">生理学</option><option value="obgyn">妇产科</option><option value="other">其他 / 自建卡</option></select></div></div>
 <div class="stats"><div class="stat strong"><div class="num" id="statDue">0</div><div class="title">今日待学习</div></div><div class="stat"><div class="num" id="statActive">0</div><div class="title">计划中</div></div><div class="stat"><div class="num" id="statArchived">0</div><div class="title">已归档 / 斩卡</div></div><div class="stat"><div class="num" id="statDone">0</div><div class="title">今日已完成</div></div></div>
 <nav class="tabs" role="tablist" aria-label="闪卡功能"><button class="tab" data-tab="review" role="tab" aria-selected="true">今日复习</button><button class="tab" data-tab="plan" role="tab" aria-selected="false">复习日历</button><button class="tab" data-tab="all" role="tab" aria-selected="false">全部闪卡</button><button class="tab" data-tab="archive" role="tab" aria-selected="false">归档 / 斩卡</button><button class="tab" data-tab="add" role="tab" aria-selected="false">新增 / 备份</button></nav>
 <section class="section current" id="section-review" role="tabpanel">
@@ -3454,9 +3455,208 @@ const initialCards=[
   "back": "一般规律：细胞体积由大到小；核浆比由大到小；核仁由有到无；核染色质由疏松到紧密；粒细胞胞质颗粒由无到有。特色记忆：从老板到工人，早期办公室（细胞核）占地大，主要增殖；成熟后办公室相对缩小，生产车间（胞质）相对扩大，配备工作工具（颗粒）。越成熟越重实干。上述为一般规律，巨核细胞等有例外，颗粒规律主要针对粒细胞。",
   "addedOn": "2026-12-04",
   "addedAt": "2026-12-04"
+},
+{
+  "id": "obgyn-001",
+  "front": "前置胎盘和胎盘早剥如何快速鉴别？为什么前者通常无痛、后者宫底升高并易致胎儿窘迫？",
+  "back": "前置堵门，早剥撕墙。前置胎盘：孕晚期无痛性反复阴道流血、子宫通常软，常见风险为既往剖宫产及宫腔操作；子宫下段伸展与胎盘不同步而局部分离，血易向外流，通常无明显持续强直宫缩。早剥：腹痛、压痛、板状子宫，可隐性出血、宫底异常升高，妊娠期高血压是重要危险因素。底蜕膜出血→胎盘后血肿扩大→撑大子宫、刺激宫缩→剥离使有效交换面积减小、持续宫缩减少灌注，母体休克又进一步减少供血→胎儿窘迫。前置是出口危机（堵住出口的氧气站），早剥是生命支持危机（供氧设备失效且内部积血）。重度早剥可迅速恶化并发DIC，但前置尤其合并植入也可致命，不能一概比较。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-002",
+  "front": "胎盘早剥如何决定分娩方式？胎儿死亡是否绝对排除剖宫产？",
+  "back": "三看：母体安全、胎儿安全、能否迅速阴道分娩。危重者积极复苏并尽快终止妊娠；胎儿存活且窘迫、宫口未开或无法迅速阴道分娩时通常需剖宫产。胎儿死亡且母体稳定时通常优先阴道分娩；母体恶化、阴道分娩不能及时完成时仍可能需剖宫产。结合凝血、出血及产科条件个体化决定。阴道出血少不等于失血少。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-003",
+  "front": "低置胎盘旧题为什么选人工破膜？能否作为现代临床普遍原则？",
+  "back": "传统题库：孕36周、无痛少量流血、低置胎盘、胎心正常，给定答案立即人工破膜；旧思路是适合阴道分娩时利用胎头下降压迫出血部位。现代不能仅凭这些条件立即破膜：需超声明确胎盘下缘距宫颈内口距离，综合出血、母胎状态、孕周及宫颈/产科条件。国内2020指南举例：35周后距离11～20 mm且无症状、无头盆不称者可考虑阴道分娩。未排除前置胎盘前避免指检；不把旧题答案推广成治疗规则。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-004",
+  "front": "五种流产如何用房门与住客快速鉴别？",
+  "back": "重点看宫口与妊娠组织。先兆：门没开、人还在（宫口关闭、未排出）；难免：门已开、人要走（宫口扩张，尚未完全排出，流产不可避免）；不全：人走一半（部分排出，宫口常扩张）；完全：人已走光、门逐渐关闭（全部排出）；稽留：人已死亡却留在房间（胚胎或胎儿死亡、组织滞留）。临床需结合超声等判断。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-005",
+  "front": "先兆流产与异位妊娠的快速鉴别公式是什么？",
+  "back": "停经＋少量阴道流血＋轻度下腹痛、宫口闭、宫内妊娠→考虑先兆流产；停经＋腹痛（可单侧）＋阴道流血→必须警惕异位妊娠，破裂可剧痛、晕厥、休克。先兆流产附件多无异常，异位妊娠可有附件包块/压痛，但附件检查正常不能排除。超声确认妊娠位置、必要时动态hCG；症状本身不能确诊。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-006",
+  "front": "妊娠期高血压、子痫前期、重度子痫前期、子痫及慢性高血压如何快速区分？",
+  "back": "血压高了、器官伤了、损伤重了、最后抽了（并非必然逐级进展）。孕20周后新发≥140/90 mmHg而无蛋白尿及相关器官损害：妊娠期高血压；合并蛋白尿或相关器官损害：子痫前期；持续重度血压≥160/110或其他严重受累：重度子痫前期（重度妊娠期高血压按重度处理）；子痫前期相关不能以其他原因解释的抽搐：子痫。孕前/20周前已有或产后12周仍持续的高血压：慢性高血压；其后新发蛋白尿或严重受累警惕合并子痫前期。血压任一项达阈值即可，按规范复测确认；水肿及蛋白尿均非绝对必要条件。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-007",
+  "front": "子痫前期为什么会引起高血压、水肿、蛋白尿、血小板减少及多器官损害？",
+  "back": "胎盘螺旋动脉重塑不足→灌注异常、缺血缺氧→抗血管生成因子等异常释放→全身血管内皮功能障碍。血管痉挛→高血压、器官缺血；内皮屏障异常→水肿、肾小球损害与蛋白尿；凝血激活→微血栓、血小板减少。脑：头痛、视物模糊、抽搐；肾：蛋白尿、少尿、肌酐高；肝：上腹痛、肝酶高；肺：肺水肿；胎盘：早剥、胎儿生长受限。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-008",
+  "front": "子痫前期蛋白尿及重度受累的数值标准有哪些？如何区分旧题和指南？",
+  "back": "三百入门、五克旧重度、两克国内2020版。蛋白尿≥0.3 g/24h为诊断阈值之一；本批旧题重度选超过5 g/24h；国内2020指南列>2 g/24h为重度表现之一，并非单凭此决定分娩；ACOG 2020不按蛋白尿量划分严重程度。国内2020严重受累示例：持续血压≥160或≥110 mmHg且难控、尿量<400 mL/24h、肌酐>106 μmol/L、血小板持续下降且<100×10⁹/L，及持续神经症状、肝损害、肺水肿等。不同指南勿混用。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-009",
+  "front": "妊娠期高血压疾病的四大治疗措施是什么？硫酸镁监测和中毒解救怎么记？",
+  "back": "防治抽搐：硫酸镁；降压：拉贝洛尔、硝苯地平等；有指征时促胎肺成熟：地塞米松/倍他米松；适时终止妊娠去除胎盘相关驱动因素。镁管抽、钙救镁；用镁看反射、呼吸、尿。传统考试安全条件：膝腱反射存在、呼吸≥16次/分、尿量≥25 mL/h（或≥600 mL/24h）。镁中毒早期膝反射减弱/消失，可进展至呼吸抑制；停镁、呼吸循环支持，葡萄糖酸钙解毒。硫酸镁不是主要降压药。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-010",
+  "front": "妊娠期高血压疾病何时终止妊娠？37周和34周如何记？",
+  "back": "37周非重度：病情稳定通常期待至37周分娩。34周重度：重要决策节点，ACOG常用≥34周有严重表现稳定母体后分娩；不足34周仅符合条件者严密监护期待。国内2020指南强调具体器官损害和母胎情况，不能把34周或蛋白尿单项当成统一硬性分娩指征。危重母胎并发症：稳定母体后尽快终止妊娠，不拘泥孕周或等待促肺成熟。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-011",
+  "front": "HELLP综合征是哪三个核心表现？",
+  "back": "H＝溶血（Hemolysis）；EL＝肝酶升高（Elevated Liver enzymes）；LP＝血小板减少（Low Platelets）。妊娠期出现溶血＋肝酶高＋血小板低，警惕HELLP；常与重度子痫前期相关，但部分病例未必出现明显高血压或蛋白尿。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-012",
+  "front": "先兆临产与正式临产怎么区分？宫颈展平和扩张有何不同？",
+  "back": "正式临产＝规律并逐渐增强的宫缩＋宫颈进行性展平/扩张＋胎先露下降（经典教材标志）。发动机启动、门变薄、门打开、乘客下来。展平是宫颈管长度缩短；扩张是宫口宽度增加，可同时发生。先兆临产：不规律宫缩、胎儿下降感、见红；见红不是正式临产的充分标志。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-013",
+  "front": "先兆子宫破裂的四大经典征象及机制是什么？",
+  "back": "环、痛、尿、心：病理性缩复环（梗阻时上段增厚、下段过度牵拉变薄）、下段压痛、血尿（胎先露压迫损伤膀胱）、胎心异常（过强宫缩影响灌注）。可伴阵痛难忍。不能等待四征齐全，特别是瘢痕子宫破裂可不典型。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-014",
+  "front": "先兆子宫破裂与完全性子宫破裂如何鉴别及处理？圆韧带紧张旧题如何看？",
+  "back": "发动机疯狂运转、出口堵住；管壁爆裂压力释放，宫缩反可停止。先兆：频繁强烈宫缩、下段压痛、病理性缩复环、下降受阻；完全破裂：可突发撕裂样剧痛、短暂缓解后持续腹痛、宫缩骤停、胎先露回升、胎心严重异常、内出血休克。先兆：停止促宫缩药，必要时抑制宫缩并紧急分娩，通常剖宫产；破裂：抗休克、紧急手术修补或切除。原题选两侧圆韧带极度紧张为非征象，但传统资料亦描述该表现，阴道出血也非经典四征，题目有争议，不记绝对排除结论。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-015",
+  "front": "产后出血四大病因及处理方向是什么？为什么宫缩乏力会出血？",
+  "back": "宫、道、盘、凝（4T）：Tone宫缩乏力（最常见，子宫软、宫底可高；按摩、缩宫素等）；Trauma产道损伤（宫缩好仍持续鲜血；检查修补）；Tissue胎盘因素（未娩出、残留、植入等；针对病因处理）；Thrombin凝血障碍（血不凝、多处渗血；纠正凝血）。子宫肌纤维收缩压迫胎盘附着处血管，是天然止血带。四因可并存，尽早复苏及止血。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-016",
+  "front": "产后出血的数字诊断阈值是什么？未达到阈值但休克如何处理？",
+  "back": "顺五剖千，休克不等数字。国内2023指南：胎儿娩出后24h内阴道分娩出血≥500 mL或剖宫产≥1000 mL，或失血伴低血容量症状/体征，即产后出血；严重产后出血≥1000 mL。出现失血性休克征象应立即评估处理，不能等待累计出血量达到阈值。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-017",
+  "front": "产后阴道出血少却宫底升高、休克，应考虑什么？与隐性胎盘早剥如何联动？",
+  "back": "产后外出血少＋宫底异常升高＋休克→警惕宫腔积血、隐性产后出血（常与宫缩乏力有关）。产前同类表现加腹痛、板状子宫→警惕隐性胎盘早剥。共同机制：内部积血撑大子宫。原题选产后循环衰竭，但更具体的隐性产后出血并休克选项缺失；仍需排查产道血肿、子宫破裂等其他失血来源。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-018",
+  "front": "产褥期定义及子宫复旧的主要机制是什么？",
+  "back": "胎盘娩出后除乳腺外各器官逐渐恢复至未孕或接近未孕状态，通常6周（42天）。全身恢复出厂设置，乳腺开始营业。子宫复旧＝肌纤维缩复＋子宫内膜再生；妊娠期肥大的肌细胞通过细胞内蛋白分解等使体积缩小，并非主要依靠肌细胞数目减少。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-019",
+  "front": "子宫和宫颈复旧的时间轴如何速记？产后宫颈外口是什么形状？",
+  "back": "一周关门、十天入盆、三周修墙、四周修门、六周完工。产后第1天宫底约平脐，之后每日下降约1～2 cm；1周宫颈内口关闭、宫颈管复原；约10天子宫入盆，腹部通常扪不到；约3周普通内膜修复；约4周宫颈基本复旧；约6周子宫及胎盘附着处基本复旧。经阴道分娩后宫颈外口常由O形变为一字形横裂；恢复非孕状态不等于恢复未产型。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-020",
+  "front": "三种恶露的时间与异常情况如何记？",
+  "back": "红四、浆十、白三周。血性恶露约3～4天（以血为主），浆液性恶露约10天（浆液及少量血），白色恶露约3周（白细胞等）；总持续约4～6周，个体有差异。持续或再次明显血性恶露警惕残留、复旧不良等；臭味伴发热警惕感染。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-021",
+  "front": "为什么产后最初72小时循环血容量可能暂时增加？临床意义是什么？",
+  "back": "子宫收缩、胎盘循环停止使血液回流＋孕期潴留的组织液回吸收入血→有效循环血容量及心脏负担暂增。传统教材记最初72小时增加约15%～25%，产后2～3周逐渐恢复；实际受分娩失血、液体转移及个体影响。合并心脏病者产后3天仍要警惕心衰。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-022",
+  "front": "产褥期血细胞及凝血功能的传统考试变化趋势是什么？",
+  "back": "战后重建：红细胞及Hb逐渐回升（补运输人员）；中性粒细胞早期增多（增防御），淋巴细胞稍减少；血小板逐渐回升或增多（加强止血）；产褥早期高凝，既利于止血又增加静脉血栓风险。变化受失血、时间及液体转移影响，并非立即升高或持续至产后36天。原反选题ABCE，D早期高凝为正确陈述。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-023",
+  "front": "人工流产五大并发症如何依据出现时间与症状快速判断？",
+  "back": "术中突发剧痛或器械进入异常深→警惕子宫穿孔；术中心率慢、面色苍白、血压低→人工流产综合征（迷走反射）；术后持续较多阴道流血→优先考虑吸宫不全/组织残留；术后发热腹痛异常分泌物→警惕感染；术后月经明显减少或闭经→警惕宫腔粘连。人流后持续出血先想残留，闭经想粘连；结合超声等检查。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-024",
+  "front": "复方口服避孕药主要禁忌及肾病、糖尿病、月经量少的顾虑机制是什么？",
+  "back": "肝、栓、压、偏、乳、烟：严重肝功能障碍、高危血栓性疾病、严重高血压、伴先兆偏头痛、现患乳腺癌、≥35岁大量吸烟等（具体适用等级按指南）。雌激素管水、压、凝，孕激素联系糖、膜：口服雌激素增加肝血管紧张素原，RAAS作用可促保钠水及升压；凝血蛋白改变增血栓风险，肾病综合征本身可因抗凝蛋白丢失而高凝。部分孕激素可影响胰岛素敏感性（现代低剂量影响多较小）；糖尿病血管损伤与含雌激素药物风险叠加（糖尿病损伤道路、雌激素增加堵车风险）。抑制卵巢周期及孕激素限制内膜增殖→内膜薄→撤退性出血少，不是经血蓄积。旧题慢性肝炎、慢性肾炎、糖尿病、月经少全禁选E；现代并非一律禁用，依病情及配方判断，现患肾病综合征/透析等禁用复方激素法。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-025",
+  "front": "常见避孕方法的有效性如何比较？输卵管结扎一定最有效吗？",
+  "back": "典型使用下，绝育及长效可逆避孕通常优于依赖每天/每次操作的短效方法，安全期法较不可靠。旧题给定选项中选输卵管结扎。现代CDC 2024典型使用首年失败率约：皮下埋植0.1%、含孕激素IUD 0.1～0.4%、结扎0.5%、含铜IUD 0.8%、口服药7%、男性避孕套13%。不同方法并非绝对排名；现代IUD/埋植可与结扎相当或更有效。避孕套兼顾降低性传播感染风险。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-026",
+  "front": "不同避孕方法的作用机制怎样用阻止精卵相亲记忆？",
+  "back": "复方口服药：主要抑制排卵（不让女方出门），也增稠宫颈黏液；避孕套：阻止精子进入阴道（不让男方进门）；输卵管结扎：阻断精卵相遇道路；含铜IUD：铜离子干扰精子功能及受精（男方失去战斗力）；含孕激素IUD：增稠宫颈黏液等（设置路障）；安全期法：错开时间，但排卵不固定，可靠性有限。原题将IUD干扰受精判错是旧题口径；现代WHO资料支持含铜IUD主要干扰受精，不记错误机制。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-027",
+  "front": "妊娠合并卵巢囊肿如何处理？如需择期手术何时较适宜？",
+  "back": "太早怕流产，太晚怕早产，中期最方便。孕早期部分生理性囊肿可消退，黄体参与维持妊娠；孕中期胎盘已逐渐接替黄体，子宫尚不太大；孕晚期操作困难、早产顾虑。小、无症状、良性影像可观察；持续增大且具手术指征时优先孕中期（常14～16周前后）；蒂扭转、严重出血等急症不拘泥孕周；疑恶性尽快专科评估。旧题孕2月、囊肿半年逐渐增大选妊娠3月后手术；实际不能只凭拳头大小决定手术。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
+},
+{
+  "id": "obgyn-028",
+  "front": "卵巢囊肿四大并发症及蒂扭转的诊断、机制和处理是什么？",
+  "back": "扭转（突发单侧剧痛、恶心呕吐）、破裂（突发痛，可腹腔出血）、感染（痛、发热）、恶变（增长或可疑恶性影像）。囊肿史＋突然单侧下腹剧痛＋恶心呕吐→高度怀疑蒂扭转。挂在电线上的灯泡：蒂拧紧→先静脉及淋巴回流受阻→淤血水肿→动脉供血受损→缺血坏死。高度怀疑及时手术评估/复位，尽可能保留卵巢功能，不因孕早期延误。",
+  "addedOn": "2026-12-05",
+  "addedAt": "2026-12-05"
 }
 ].map(x=>({...x,addedOn:x.addedOn||SEED_DATE,addedAt:x.addedAt||SEED_TIME,status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]}));
 let state={version:1,cards:[]};
+let subjectFilter='all';
+const subjectPrefixes=['im-cardio','surg-general','im-digestive','physiology','obgyn'];
+function displayCards(){return subjectFilter==='all'?state.cards:state.cards.filter(c=>subjectFilter==='other'?!subjectPrefixes.some(p=>c.id.startsWith(p+'-')):c.id.startsWith(subjectFilter+'-'));}
 let currentTab='review';
 let revealed=false;
 let currentCardId=null;
@@ -3532,8 +3732,8 @@ function pendingAfterD7(c){return normalizedExtras(c).length>0;}
 function tidyArchives(date){let changed=false;for(const c of state.cards){if(c.status!=='active')continue;const beyond=daysFrom(c.addedOn,date)>7;const d7Done=c.completedStages.includes(7);if((beyond||d7Done)&&!pendingAfterD7(c)){
  c.status='archived';c.archivedAt=nowText();c.archiveReason=(d7Done?'D7完成归档':'D7期限到期归档');changed=true;
  }}if(changed)save();}
-function previewCards(date){return state.cards.filter(c=>c.status==='active'&&c.addedOn===date&&!c.previewedOn&&!baseDue(c,date).length&&!extraDue(c,date).length);}
-function dueCards(date){return state.cards.filter(c=>c.status==='active'&&(baseDue(c,date).length||extraDue(c,date).length)).sort((a,b)=>nextDueDate(a).localeCompare(nextDueDate(b))||a.addedOn.localeCompare(b.addedOn));}
+function previewCards(date){return displayCards().filter(c=>c.status==='active'&&c.addedOn===date&&!c.previewedOn&&!baseDue(c,date).length&&!extraDue(c,date).length);}
+function dueCards(date){return displayCards().filter(c=>c.status==='active'&&(baseDue(c,date).length||extraDue(c,date).length)).sort((a,b)=>nextDueDate(a).localeCompare(nextDueDate(b))||a.addedOn.localeCompare(b.addedOn));}
 function nextDueDate(c){const future=[...([1,3,7].filter(n=>!c.completedStages.includes(n)&&n+0<=7).map(n=>stageDate(c,n))),...normalizedExtras(c)];return future.sort()[0]||'';}
 function dueDetails(c,date){const stages=baseDue(c,date);const extras=extraDue(c,date);let texts=stages.map(n=>'D'+n);if(extras.length)texts.push('遗忘加练');return texts.join(' + ');}
 function toast(message){let n=el('toast');n.textContent=message;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),3000);}
@@ -3566,13 +3766,13 @@ function renderReview(){const today=localDate();const due=dueCards(today);const 
  const actions=document.createElement('div');actions.className='actions';[['forgot','不记得','forgot'],['remember','记得','remember'],['kill','斩卡','kill']].forEach(([className,label,rating])=>{const b=document.createElement('button');b.className='btn '+className;b.textContent=label;b.disabled=rating!=='kill'&&!revealed;b.addEventListener('click',()=>record(c,rating));actions.appendChild(b);});area.appendChild(actions);
  const note=document.createElement('p');note.className='answer-note';note.textContent='添加日 D0：'+c.addedOn+' ｜ D1 '+stageDate(c,1)+' ｜ D3 '+stageDate(c,3)+' ｜ D7 '+stageDate(c,7);area.appendChild(note);
 }
-function completedToday(){let n=0;const today=localDate();for(const c of state.cards)for(const h of c.history||[])if(h.on===today)n++;return n;}
-function renderStats(){const today=localDate();el('statDue').textContent=dueCards(today).length+previewCards(today).length;el('statActive').textContent=state.cards.filter(c=>c.status==='active').length;el('statArchived').textContent=state.cards.filter(c=>c.status!=='active').length;el('statDone').textContent=completedToday();}
-function futureCount(date){return state.cards.filter(c=>{if(c.status!=='active')return false;const delta=daysFrom(c.addedOn,date);const planned=delta<=7&&[1,3,7].some(n=>!c.completedStages.includes(n)&&stageDate(c,n)===date);const extra=c.pendingExtras.includes(date);const preview=c.addedOn===date&&!c.previewedOn;return planned||extra||preview;}).length;}
+function completedToday(){let n=0;const today=localDate();for(const c of displayCards())for(const h of c.history||[])if(h.on===today)n++;return n;}
+function renderStats(){const today=localDate();el('statDue').textContent=dueCards(today).length+previewCards(today).length;el('statActive').textContent=displayCards().filter(c=>c.status==='active').length;el('statArchived').textContent=displayCards().filter(c=>c.status!=='active').length;el('statDone').textContent=completedToday();}
+function futureCount(date){return displayCards().filter(c=>{if(c.status!=='active')return false;const delta=daysFrom(c.addedOn,date);const planned=delta<=7&&[1,3,7].some(n=>!c.completedStages.includes(n)&&stageDate(c,n)===date);const extra=c.pendingExtras.includes(date);const preview=c.addedOn===date&&!c.previewedOn;return planned||extra||preview;}).length;}
 function renderPlan(){let html='';const today=localDate();for(let i=0;i<14;i++){const d=addDays(today,i);const n=futureCount(d);html+='<div class="day-box '+(i===0?'today':'')+'"><div class="day">'+(i===0?'今天 · ':'')+shortDay(d)+'</div><strong>'+n+' <small>张</small></strong><small>'+(n?'待复习':'无任务')+'</small></div>';}el('planGrid').innerHTML=html;
- const active=state.cards.filter(c=>c.status==='active').sort((a,b)=>a.addedOn.localeCompare(b.addedOn));el('planTable').innerHTML=active.length?active.map((c,i)=>'<div class="item" style="margin-top:9px"><div><span class="pill">#'+(i+1)+'</span> <strong>'+escapeHtml(c.front)+'</strong></div><p>D0：'+escapeHtml(c.addedOn)+'　D1：'+stageDate(c,1)+'　D3：'+stageDate(c,3)+'　D7：'+stageDate(c,7)+'</p>'+(c.pendingExtras.length?'<p>额外加练：'+normalizedExtras(c).join('、')+'</p>':'')+'</div>').join(''):'<p class="subtext">当前没有计划中的卡片。</p>';}
+ const active=displayCards().filter(c=>c.status==='active').sort((a,b)=>a.addedOn.localeCompare(b.addedOn));el('planTable').innerHTML=active.length?active.map((c,i)=>'<div class="item" style="margin-top:9px"><div><span class="pill">#'+(i+1)+'</span> <strong>'+escapeHtml(c.front)+'</strong></div><p>D0：'+escapeHtml(c.addedOn)+'　D1：'+stageDate(c,1)+'　D3：'+stageDate(c,3)+'　D7：'+stageDate(c,7)+'</p>'+(c.pendingExtras.length?'<p>额外加练：'+normalizedExtras(c).join('、')+'</p>':'')+'</div>').join(''):'<p class="subtext">当前没有计划中的卡片。</p>';}
 function historyHTML(c){if(!c.history.length)return '';return '<details class="history"><summary>查看 '+c.history.length+' 次复习记录</summary><ul>'+c.history.map(h=>'<li>'+escapeHtml(h.on)+' · '+(h.rating==='remember'?'记得':h.rating==='forgot'?'不记得':'斩卡')+' · '+(h.stages.length?h.stages.join('+'):'')+(h.extra.length?' 加练':'')+'</li>').join('')+'</ul></details>';}
-function renderLists(){const active=state.cards.filter(c=>c.status==='active');const archives=state.cards.filter(c=>c.status!=='active');el('allNum').textContent=active.length+' 张';el('allList').innerHTML=active.length?active.map(c=>'<article class="item"><h3>'+escapeHtml(c.front)+'</h3><p>答案：'+escapeHtml(c.back)+'</p><div class="tags"><span class="pill">D0 '+escapeHtml(c.addedOn)+'</span><span class="pill green">下次 '+(nextDueDate(c)||'无')+'</span>'+(c.pendingExtras.length?'<span class="pill red">待加练 '+normalizedExtras(c).join('、')+'</span>':'')+'</div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">没有未归档卡片，可新增闪卡。</p>';
+function renderLists(){const active=displayCards().filter(c=>c.status==='active');const archives=displayCards().filter(c=>c.status!=='active');el('allNum').textContent=active.length+' 张';el('allList').innerHTML=active.length?active.map(c=>'<article class="item"><h3>'+escapeHtml(c.front)+'</h3><p>答案：'+escapeHtml(c.back)+'</p><div class="tags"><span class="pill">D0 '+escapeHtml(c.addedOn)+'</span><span class="pill green">下次 '+(nextDueDate(c)||'无')+'</span>'+(c.pendingExtras.length?'<span class="pill red">待加练 '+normalizedExtras(c).join('、')+'</span>':'')+'</div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">没有未归档卡片，可新增闪卡。</p>';
  el('archiveList').innerHTML=archives.length?archives.map(c=>'<article class="item"><h3>'+escapeHtml(c.front)+'</h3><p>答案：'+escapeHtml(c.back)+'</p><div class="tags"><span class="pill gray">'+escapeHtml(c.archiveReason||'已归档')+'</span><span class="pill gray">D0 '+escapeHtml(c.addedOn)+'</span></div><div class="item-actions"><button class="btn textbtn" data-restore="'+escapeHtml(c.id)+'">恢复到复习计划</button></div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">还没有归档或斩掉的卡片。</p>';
  el('archiveList').querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click',()=>{const c=state.cards.find(c=>c.id===b.dataset.restore);if(!c)return;c.status='active';c.archivedAt=null;c.archiveReason=null;const today=localDate();
  // 已过 D7 时恢复卡片：将其作为今天的全新 D0，避免恢复后立即再次被归档。
@@ -3583,7 +3783,7 @@ function renderLists(){const active=state.cards.filter(c=>c.status==='active');c
 function render(){const today=localDate();tidyArchives(today);renderStats();renderReview();renderPlan();renderLists();el('storageWarning').classList.toggle('hidden',storageOK);lastDate=today;}
 function selectTab(tab){currentTab=tab;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab?'true':'false'));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('current',s.id==='section-'+tab));render();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
-el('addForm').addEventListener('submit',e=>{e.preventDefault();const front=el('newFront').value.trim(),back=el('newBack').value.trim();if(!front||!back)return;const id='new-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const date=localDate();state.cards.push({id,front,back,addedOn:date,addedAt:nowText(),status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]});save();el('addForm').reset();selectTab('review');toast('新卡已添加：今天 D0 立即学习，明天 D1 首次复习');});
+el('addForm').addEventListener('submit',e=>{e.preventDefault();const front=el('newFront').value.trim(),back=el('newBack').value.trim();if(!front||!back)return;const id='new-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const date=localDate();state.cards.push({id,front,back,addedOn:date,addedAt:nowText(),status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]});save();el('addForm').reset();subjectFilter='all';el('subjectFilter').value='all';selectTab('review');toast('新卡已添加：今天 D0 立即学习，明天 D1 首次复习');});
 el('exportBtn').addEventListener('click',()=>{const out=JSON.stringify({schema:'internal_medicine_review_day137',exportedAt:nowText(),cards:state.cards},null,2);const blob=new Blob([out],{type:'application/json;charset=utf-8'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='内科学闪卡复习记录_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('已开始下载 JSON 备份');});
 el('snapshotBtn').addEventListener('click',()=>{
  const payload={schema:'internal_medicine_review_day137',snapshotId:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),savedAt:nowText(),cards:state.cards};
@@ -3595,6 +3795,8 @@ el('snapshotBtn').addEventListener('click',()=>{
 });
 el('importBtn').addEventListener('click',()=>el('importFile').click());
 el('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||parsed.schema!=='internal_medicine_review_day137'||!Array.isArray(parsed.cards)||!parsed.cards.every(validateCard))throw Error('请导入内科学闪卡的 JSON 备份');if(!confirm('确定导入？将用备份替换本设备当前的全部卡片和复习记录。'))return;state={version:1,cards:parsed.cards};mergeBuiltInCards();save();render();selectTab('all');toast('已成功导入 '+state.cards.length+' 张卡片');}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}});
+el('subjectFilter').value=subjectFilter;
+el('subjectFilter').addEventListener('change',e=>{subjectFilter=e.target.value;currentCardId=null;revealed=false;render();});
 load();render();
 // 保持页面长期打开时日期也能在重新切回应用后刷新。
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
