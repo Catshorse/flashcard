@@ -41,7 +41,7 @@ form{display:grid;gap:11px}label{display:block;color:#3f526e;font-weight:700;fon
 <section class="section" id="section-all" role="tabpanel"><div class="surface"><div class="row"><h2 class="section-h">所有未归档的卡片</h2><span class="subtext" id="allNum"></span></div><div id="allList" class="cardlist" style="margin-top:12px"></div></div></section>
 <section class="section" id="section-archive" role="tabpanel"><div class="surface"><div class="row"><h2 class="section-h">已归档与斩卡</h2><span class="subtext">这里不再出现在每日待复习中</span></div><div id="archiveList" class="cardlist" style="margin-top:12px"></div></div></section>
 <section class="section" id="section-add" role="tabpanel"><div class="surface"><h2 class="section-h">添加新闪卡</h2><p class="subtext">新卡从添加当天独立记录为 D0，自动计算各自的 D1 / D3 / D7。</p><form id="addForm"><div><label for="newFront">正面（问题）</label><textarea id="newFront" maxlength="400" placeholder="例如：二尖瓣狭窄为何需要控制心率？" required></textarea></div><div><label for="newBack">背面（核心知识点）</label><textarea id="newBack" maxlength="400" placeholder="例如：延长舒张期，改善左室充盈。" required></textarea></div><button class="btn primary" type="submit">添加并开始独立 D0 计时</button></form></div>
-<div class="surface"><h2 class="section-h">数据备份</h2><p class="subtext">本地自动保存仅在同一浏览器和同一文件打开环境下有效。推荐使用“保存带进度的 HTML”制作可迁移的完整副本，并定期保存 JSON 备份。</p><div class="tools"><button class="btn primary" id="snapshotBtn">保存带进度的 HTML 完整副本</button><button class="btn light" id="exportBtn">导出 JSON 备份</button><button class="btn light" id="importBtn">导入备份</button><input class="hidden" type="file" id="importFile" accept="application/json,.json" /></div><div id="storageWarning" class="warning hidden" style="margin-top:12px">当前浏览环境可能禁止本地保存。请导出备份，避免关闭后丢失复习记录。</div></div>
+<div class="surface"><h2 class="section-h">数据备份</h2><p class="subtext">重复知识点已按组显示，原卡与复习记录仍保存在备份中；同日到期只需作答一次。 本地自动保存仅在同一浏览器和同一文件打开环境下有效。推荐使用“保存带进度的 HTML”制作可迁移的完整副本，并定期保存 JSON 备份。</p><div class="tools"><button class="btn primary" id="snapshotBtn">保存带进度的 HTML 完整副本</button><button class="btn light" id="exportBtn">导出 JSON 备份</button><button class="btn light" id="importBtn">导入备份</button><input class="hidden" type="file" id="importFile" accept="application/json,.json" /></div><div id="storageWarning" class="warning hidden" style="margin-top:12px">当前浏览环境可能禁止本地保存。请导出备份，避免关闭后丢失复习记录。</div></div>
 <div class="surface"><h2 class="section-h">你的排期定义</h2><p class="rule"><b>D0：</b>创建日，可翻面预习，预习不影响正式排期。</p><p class="rule"><b>D1 / D3 / D7：</b>分别在创建后的第 1、3、7 个自然日复习。</p><p class="rule"><b>D3 起遗忘：</b>无论 D3、D7 还是加练日，只要选择“不记得”，次日再加练一次；若在加练日仍遗忘，继续顺延加练，直到记得。基础节点保持原日。</p><p class="rule"><b>D7 后：</b>基础排期停止，自动归档；如尚有遗忘加练，先完成该加练链再归档。</p><p class="rule"><b>斩卡：</b>任何时候手动斩卡，立即归档，不再安排复习。</p></div>
 </section>
 </main><div class="footer">在线固定网址 · 本机浏览器保存进度 · 支持 JSON 备份 · 首批 9 张卡 D0：2026-11-25 · 按北京时间计算自然日</div><div id="toast" role="status" aria-live="polite"></div>
@@ -294,8 +294,8 @@ const initialCards=[
   },
   {
     "id": "im-cardio-035",
-    "front": "P-糖蛋白（P-gp）在小肠和肾脏分别如何影响地高辛？为何维拉帕米、胺碘酮使其血药浓度升高？",
-    "back": "P-gp是ATP依赖性药物外排蛋白（ABCB1）。小肠P-gp将地高辛排回肠腔，限制吸收；肾小管P-gp参与将其排入尿液。维拉帕米、胺碘酮抑制P-gp，可增加吸收、减少清除，升高地高辛暴露；不是主要通过CYP450抑制。",
+    "front": "P-糖蛋白如何影响地高辛吸收、排泄？胺碘酮、维拉帕米为何增加中毒风险？",
+    "back": "洋地黄的“安危”记“胺维”：胺碘酮（可达龙）、维拉帕米（异搏定）。P-gp是ATP依赖性外排蛋白（ABCB1）：小肠将地高辛排回肠腔、限制吸收，肾小管参与排入尿液。两药抑制P-gp→吸收增加、清除减少、血药浓度升高；并叠加房室传导抑制。不是主要通过CYP450抑制。",
     "addedOn": "2026-11-25",
     "addedAt": "2026-11-25T12:00:00+08:00"
   },
@@ -560,8 +560,8 @@ const initialCards=[
   },
   {
     "id": "im-cardio-073",
-    "front": "变异型心绞痛的急性缓解与长期预防分别首选什么药？",
-    "back": "急性发作：短效硝酸酯类（如舌下硝酸甘油）缓解痉挛；长期预防：钙通道阻滞剂（如地尔硫䓬、维拉帕米或适宜的地平类）为核心，控制不佳可考虑加长效硝酸酯类。持续胸痛伴ST抬高须紧急排查心梗。 对比心衰四联：变异型心绞痛是冠脉痉挛，钙通道阻滞剂直接舒张冠脉；射血分数降低型心衰四联改善长期预后，两者针对不同机制，不能比较优劣或互相替代。",
+    "front": "变异型心绞痛如何识别？急性缓解、长期预防及应避免药物分别是什么？",
+    "back": "夜间/凌晨静息胸痛＋发作时一过性ST段抬高→典型变异型心绞痛→冠脉痉挛。急性缓解用短效硝酸酯（如舌下硝酸甘油）；长期预防以钙通道阻滞剂为核心（如地尔硫䓬、维拉帕米或适宜的地平类），控制不佳可加长效硝酸酯。避免单用β阻滞剂，尤其普萘洛尔（阻断β₂舒张，使α缩血管作用相对占优）。持续胸痛伴ST抬高须紧急排查心梗。与HFrEF四联不同：钙拮抗剂解除冠脉痉挛，心衰四联改善长期预后，不能比较优劣或互相替代。",
     "addedOn": "2026-11-25",
     "addedAt": "2026-11-25"
   },
@@ -714,8 +714,8 @@ const initialCards=[
   },
   {
     "id": "im-cardio-095",
-    "front": "洋地黄中毒时如何按心律失常类型选择治疗？补钾、阿托品、临时起搏和特异性抗体分别解决什么问题？",
-    "back": "首先停用洋地黄、监测心电图及电解质。危及生命的严重中毒优先地高辛特异性抗体片段（Fab），直接中和游离地高辛。快速性室性心律失常：必要时利多卡因等；缓慢性心律失常：阿托品阻断M受体，解除迷走抑制；严重且持续者在专科监护下谨慎考虑临时起搏（有诱发室性心律失常风险）。补钾只用于确有低钾者并谨慎监测，急性严重中毒可出现高钾，不能常规补钾。最小路径：先判断严重度，再分快慢，补钾单独看血钾。",
+    "front": "洋地黄中毒如何判断停药、补钾及按心律失常类型选择治疗？特异性抗体何时优先？",
+    "back": "疑似中毒（如新发室性二联律）先停药，监测心电图、血钾、电解质及肾功能；仅剂量偏高而无毒性表现才评估后调整剂量，不能将疑似中毒只减量。危及生命的严重中毒优先地高辛特异性抗体片段（Fab），中和游离地高辛。室性快速心律失常：传统考点苯妥英钠或利多卡因（ⅠB类样钠通道阻滞作用），可在Fab尚未获得时使用；缓慢性心律失常：阿托品阻断M受体、解除迷走抑制；严重难治时专科监护下谨慎考虑临时起搏（可诱发室性心律失常）。补钾：确有低钾才谨慎纠正，正常血钾不盲补，高钾不补（急性严重中毒可高钾）。最小路径：先停药、判断严重度，再分快慢，补钾单独看血钾。",
     "addedOn": "2026-11-26",
     "addedAt": "2026-11-26"
   },
@@ -1071,15 +1071,15 @@ const initialCards=[
   },
   {
     "id": "surg-general-045",
-    "front": "反复呕吐和严重腹泻的典型酸碱失衡如何鉴别？",
-    "back": "呕吐丢失胃酸→代谢性碱中毒；腹泻丢失碳酸氢根→代谢性酸中毒。口诀：吐酸变碱，泻碱变酸。两者均可低钾。",
+    "front": "反复呕吐与严重腹泻的典型水电解质及酸碱紊乱如何鉴别？为什么？",
+    "back": "口诀：吐酸变碱，泻碱变酸。反复呕吐丢失胃酸HCl→低氯低钾性代谢性碱中毒；胃液丢失及容量不足继发肾排钾增加→低钾。严重腹泻丢失碳酸氢根→代谢性酸中毒，也可低钾。",
     "addedOn": "2026-11-26",
     "addedAt": "2026-11-26"
   },
   {
     "id": "surg-general-046",
-    "front": "阿片类镇痛药的镇痛机制及吗啡的主要药理作用是什么？",
-    "back": "模拟内源性阿片肽，主要激动中枢阿片受体。吗啡：镇痛、镇静、镇咳，呼吸慢、肠道慢、瞳孔小。抑制胃肠推进性蠕动→肠内容物停留延长、水分吸收增加→止泻、便秘。",
+    "front": "阿片类镇痛药的机制及吗啡的主要药理作用是什么？为何止泻、便秘？",
+    "back": "模拟内源性阿片肽，主要激动中枢阿片受体。吗啡：镇痛、镇静、镇咳，呼吸慢、肠道慢、瞳孔小（呼吸抑制、胃肠推进性蠕动减弱、缩瞳），还可恶心呕吐及依赖。抑制胃肠推进性蠕动→肠内容物停留延长→水分吸收增加→止泻、便秘。",
     "addedOn": "2026-11-26",
     "addedAt": "2026-11-26"
   },
@@ -1239,8 +1239,8 @@ const initialCards=[
   },
   {
     "id": "surg-general-069",
-    "front": "冬眠合剂Ⅰ号三种药物分别属于哪类药物，各起什么作用？",
-    "back": "氯丙嗪：抗精神病药，镇静、抑制体温调节；异丙嗪：H₁受体阻断药，抗组胺、辅助镇静；哌替啶：阿片类镇痛药，镇痛、协同中枢抑制。",
+    "front": "经典冬眠合剂Ⅰ号由哪三种药物组成？类别及作用是什么？",
+    "back": "冬眠两丙加一丁，不是吗啡：氯丙嗪（冬眠灵，抗精神病药）镇静、抑制体温调节；异丙嗪（非那根，H₁受体阻断药）抗组胺、辅助镇静；哌替啶（杜冷丁，阿片类镇痛药）镇痛、协同中枢抑制。",
     "addedOn": "2026-11-27",
     "addedAt": "2026-11-27"
   },
@@ -3655,7 +3655,7 @@ const initialCards=[
 {
   "id": "obgyn-029",
   "front": "胎儿宫内安危、胎盘功能和胎肺成熟度分别用什么检查？最简便的监测方法及胎动、胎心经典阈值是什么？",
-  "back": "潜水员与供氧站：胎动、胎心看潜水员生命状态；E₃、E/C、hPL看供氧站；L/S看能否独立呼吸。最简便为孕妇自行胎动计数。传统胎动约3～5次/小时，12小时≥30次通常良好、<10次警惕缺氧；胎心基线110～160次/分。胎动可间接反映胎盘供养；现代更强调与自身平时规律相比明显减少，应及时评估，不等待数字达标，也不以一次胎心正常排除缺氧。\n第十二批重复错题强化：30是正常线，10是危险线，减少一半也警惕。传统教材12小时胎动≥30次通常良好；不足10次提示可能缺氧；较平时减少超过50%亦应警惕。题问传统缺氧警戒值选不足10次/12小时，不选不足30次。现代胎动明显减少或消失应及时就医评估，不等到固定阈值。",
+  "back": "潜水员与供氧站：胎动、胎心看潜水员生命状态；E₃、E/C、hPL看供氧站；L/S看能否独立呼吸。最简便为孕妇自行胎动计数。传统胎动约3～5次/小时；30是正常线，10是危险线，减少一半也警惕：12小时≥30次通常良好，<10次提示可能缺氧，较平时减少超过50%亦应警惕。题问缺氧警戒值选不足10次/12小时，不选不足30次。胎心基线110～160次/分。现代更强调与自身平时规律相比明显减少或消失，应及时就医评估，不等待固定阈值，也不以一次胎心正常排除缺氧。",
   "addedOn": "2026-12-05",
   "addedAt": "2026-12-05"
 },
@@ -3704,7 +3704,7 @@ const initialCards=[
 {
   "id": "obgyn-036",
   "front": "子宫内膜癌为何容易与围绝经期功血混淆？与宫颈癌及其他异常出血疾病如何鉴别、确诊？",
-  "back": "内膜癌屋内出血：绝经后出血或异常子宫出血＋肥胖等高危因素＋内膜增厚→警惕内膜癌；经阴道超声评估，内膜取样病理确诊（旧题常选分段诊刮，现代可内膜活检或宫腔镜取样）。宫颈癌碰门出血：接触性出血，持续高危HPV相关；HPV/细胞学、阴道镜评估，宫颈组织活检确诊。表现可重叠，不以单一症状确诊。\n传统考试：临床上最易与子宫内膜癌混淆的是围绝经期功血（现代常归入排卵障碍性异常子宫出血，AUB-O）。共同病理背景：围绝经期排卵障碍→缺少正常黄体孕激素的周期性拮抗→内膜持续受雌激素刺激；内膜不规则脱落可致功血，长期刺激还可增加内膜增生及部分内膜癌风险（并非所有癌均由此发生，功血也不必然癌变）。两者年龄、不规则出血及内膜增厚等超声表现均可重叠，最终依靠子宫内膜组织病理鉴别；传统分段诊刮，现代可内膜活检或宫腔镜取样。≥45岁异常子宫出血应重视内膜取样，年轻但有高危因素、持续出血等亦需评估。记：功血是功能乱，内膜癌是组织坏；症状可以相同，病理才能鉴别。\n妇科异常出血快速定位：宫颈癌看接触（接触性出血），内膜癌看绝经（绝经后出血），黏膜下肌瘤看经量（月经过多、经期延长），功血看周期（周期紊乱、不规则出血），炎症看痛热（内膜炎可腹痛、发热及异常分泌物）；老年性阴道炎可阴道干涩、灼痛、少量血性分泌物。以上为典型线索，不是排除或确诊标准；绝经后出血必须重视恶性病变的排查。",
+  "back": "内膜癌屋内出血：绝经后或异常子宫出血＋肥胖等高危因素＋内膜增厚→警惕内膜癌。传统考试最易混淆：围绝经期功血（现代常归入AUB-O）；二者年龄、不规则出血、内膜增厚等超声表现重叠。共同背景为排卵障碍→缺乏孕激素拮抗的雌激素刺激；内膜不规则脱落可致功血，长期刺激可增加部分内膜癌风险，但功血不必然癌变（详见033、035）。功血是功能乱，内膜癌是组织坏；症状可以相同，病理才能鉴别。经阴道超声评估、内膜取样病理确诊（旧题分段诊刮，现代内膜活检或宫腔镜取样）。≥45岁异常子宫出血应重视取样，年轻但有高危因素、持续出血等亦需评估。\n宫颈癌碰门出血：接触性出血、持续高危HPV相关；HPV/细胞学、阴道镜评估，宫颈活检确诊。异常出血快速定位：宫颈癌看接触，内膜癌看绝经，黏膜下肌瘤看经量（多、经期延长），功血看周期（紊乱），炎症看痛热（内膜炎可腹痛、发热、异常分泌物）；老年性阴道炎可干涩、灼痛、少量血性分泌物。典型线索不等于确诊，绝经后出血必须重视恶性病变排查。",
   "addedOn": "2026-12-05",
   "addedAt": "2026-12-05"
 },
@@ -3781,7 +3781,7 @@ const initialCards=[
 {
   "id": "obgyn-047",
   "front": "胎先露位置S如何判断？异常产程的传统时间界值与现代活跃期停滞标准如何区分？",
-  "back": "坐骨棘是零刻度，往上负、往下正：S-2表示胎先露骨质最低点位于坐骨棘平面上方约2 cm，S+2表示下方约2 cm。宫缩30秒/6～8分钟提示宫缩较稀，宫口4 cm尚未开全；骨盆外测量正常不能排除头盆不称。传统考试总产程超过24小时称滞产；现代ACOG 2024活跃期停滞需宫口≥6 cm、已破膜，且充分宫缩4小时或缩宫素加强后仍宫缩不足6小时无宫口扩张进展。单次胎心168次/分提示需评估，不能直接确诊胎儿宫内窒息。\n传统考试：潜16、活8、总24；一产停2、二产停1。潜伏期超过16 h为延长，活跃期超过8 h为延长；活跃期宫口停止扩张≥2 h为停滞；第二产程胎头下降无进展达1 h为旧题停滞标准；总产程>24 h称滞产。第二产程延长旧口径初产>2 h、经产>1 h，现代见092。延长＝走得慢，停滞＝不再走。上述旧阈值非现代临床干预标准。国内2020正常分娩指南以宫口5 cm为活跃期重要界值；ACOG 2024以≥6 cm且已破膜为活跃期停滞判断前提，充分宫缩4 h或缩宫素加强后宫缩仍不足6 h且宫口无进展。不能仅凭传统时长决定剖宫产。",
+  "back": "坐骨棘是零刻度，往上负、往下正：S-2表示胎先露骨质最低点在坐骨棘上约2 cm，S+2表示下方约2 cm。宫缩30秒/6～8分钟提示宫缩较稀；宫口4 cm尚未开全；骨盆外测量正常不能排除头盆不称；单次胎心168次/分提示需评估，不能直接确诊胎儿宫内窒息。\n传统考试：潜16、活8、总24；一产停2、二产停1。潜伏期>16 h、活跃期>8 h为延长；活跃期宫口停止扩张≥2 h为停滞；第二产程胎头下降无进展达1 h为旧题停滞标准；总产程>24 h称滞产。延长＝走得慢，停滞＝不再走。第二产程延长的详细阈值见092。\n现代：国内2020正常分娩指南以宫口5 cm为活跃期重要界值；ACOG 2024以≥6 cm且已破膜为活跃期停滞判断前提，充分宫缩4 h或缩宫素加强后宫缩仍不足6 h且宫口无进展。旧阈值不是现代干预标准，不能仅凭传统时长决定剖宫产。",
   "addedOn": "2026-12-05",
   "addedAt": "2026-12-05"
 },
@@ -3991,7 +3991,7 @@ const initialCards=[
 {
   "id": "obgyn-077",
   "front": "正常分娩的入盆、自然破膜及三个产程的起止标志与传统时长如何记？",
-  "back": "初产提前进站，经产可以临时进站：初产妇胎头多在临产前衔接入盆，经产妇可在临产后入盆，均非绝对。自然破膜多在宫口接近开全时，但也可在其他时点发生。宫口开全（约10 cm）进入第二产程，不能仅凭屏气用力判断。生理性缩复环腹壁通常不可见。第三产程为胎儿娩出至胎盘娩出，传统教材通常5～15分钟、一般不超过30分钟；具体干预时机还取决于出血及第三产程管理方式。\n传统三个产程：第一产程为规律宫缩至宫口开全，初产约11～12 h、经产约6～8 h；第二产程为宫口开全至胎儿娩出，传统初产约1～2 h、经产通常数分钟至1 h；第三产程为胎儿娩出至胎盘娩出，通常5～15 min。时长为传统参考而非现代强制干预阈值。",
+  "back": "初产提前进站，经产可以临时进站：初产妇胎头多在临产前衔接入盆，经产妇可在临产后入盆，均非绝对。自然破膜多在宫口接近开全时，但也可在其他时点发生。生理性缩复环腹壁通常不可见。\n传统三个产程：第一产程为规律宫缩至宫口开全（约10 cm），初产约11～12 h、经产约6～8 h；第二产程为宫口开全至胎儿娩出，传统初产约1～2 h、经产通常数分钟至1 h，不能仅凭屏气用力判断进入第二产程；第三产程为胎儿娩出至胎盘娩出，通常5～15 min、一般不超过30 min，具体干预时机还取决于出血及第三产程管理方式。时长为传统参考而非现代强制干预阈值。",
   "addedOn": "2026-12-05",
   "addedAt": "2026-12-05"
 },
@@ -4165,8 +4165,8 @@ const initialCards=[
 },
 {
   "id": "obgyn-102",
-  "front": "产褥期呼吸方式、褥汗、产后宫缩痛和体温怎样变化？为什么？",
-  "back": "产后恢复框架：肚子腾出空间，膈肌恢复工作。子宫缩小、腹压下降、膈肌下降，传统教材描述由胸式为主恢复为胸腹式呼吸，呼吸深慢约14～16次/分。怀孕时存水，分娩后排水：组织液回流后多余水分经尿液及汗液排出，褥汗主要见于产后一周内（详见原021）。产后宫缩压迫胎盘剥离面血管并促进复旧，可引起阵发下腹痛，常持续2～3天，经产妇及哺乳时明显（吸吮促缩宫素释放）。体温：传统教材产后24小时内可轻升、一般不超过38℃；产后3～4天可描述短暂泌乳热，部分旧教材记37.8～39℃、持续4～16小时。现代不应将发热简单归于泌乳热，尤其持续或伴感染征象者需及时评估。妊高征产后血压仍可波动甚至升高。",
+  "front": "产褥期呼吸方式、产后宫缩痛和体温怎样变化？为什么？",
+  "back": "肚子腾出空间，膈肌恢复工作：子宫缩小、腹压下降、膈肌下降，传统教材由胸式为主恢复为胸腹式呼吸，呼吸深慢约14～16次/分。产后宫缩压迫胎盘剥离面血管并促进复旧，可引起阵发下腹痛，常持续2～3天，经产妇及哺乳时明显（吸吮促缩宫素释放）。体温：传统教材产后24小时内可轻升、一般不超过38℃；产后3～4天可出现短暂泌乳热，部分旧教材记37.8～39℃、持续4～16小时。现代不应将发热简单归于泌乳热，持续或伴感染征象者需及时评估。妊高征产后血压仍可波动甚至升高。褥汗与尿量增加的完整机制见021。",
   "addedOn": "2026-12-06",
   "addedAt": "2026-12-06"
 },
@@ -4195,7 +4195,20 @@ const initialCards=[
 let state={version:1,cards:[]};
 let subjectFilter='all';
 const subjectPrefixes=['im-cardio','surg-general','im-digestive','physiology','obgyn'];
-function displayCards(){return subjectFilter==='all'?state.cards:state.cards.filter(c=>subjectFilter==='other'?!subjectPrefixes.some(p=>c.id.startsWith(p+'-')):c.id.startsWith(subjectFilter+'-'));}
+// 保守去重：历史卡原文、ID、D0、复习状态与历史不删除。同一知识组在同一天只展示一次，原各卡排期继续独立计算。
+const mergedCardAliases=Object.freeze({"im-cardio-030":"im-cardio-095","im-cardio-031":"im-cardio-095","im-cardio-032":"im-cardio-095","im-cardio-048":"im-cardio-095","im-cardio-033":"im-cardio-035","im-cardio-074":"im-cardio-073","surg-general-044":"surg-general-045","surg-general-052":"surg-general-046","surg-general-053":"surg-general-046","surg-general-051":"surg-general-063","surg-general-068":"surg-general-069","im-digestive-004":"im-digestive-136"});
+function logicalId(c){return mergedCardAliases[c.id]||c.id;}
+function filteredOriginalCards(){return subjectFilter==='all'?state.cards:state.cards.filter(c=>subjectFilter==='other'?!subjectPrefixes.some(p=>c.id.startsWith(p+'-')):c.id.startsWith(subjectFilter+'-'));}
+function groupedCards(){const map=new Map();for(const c of filteredOriginalCards()){const id=logicalId(c);if(!map.has(id))map.set(id,[]);map.get(id).push(c);}return [...map.values()];}
+function cardGroup(c){const id=logicalId(c);return state.cards.filter(x=>logicalId(x)===id);}
+function mainCard(c){return state.cards.find(x=>x.id===logicalId(c))||c;}
+function cardFront(c){return mainCard(c).front;}
+function cardBack(c){return mainCard(c).back;}
+function activeDue(c,d){return c.status==='active'&&(baseDue(c,d).length>0||extraDue(c,d).length>0);}
+function activePreview(c,d){return c.status==='active'&&c.addedOn===d&&!c.previewedOn&&!baseDue(c,d).length&&!extraDue(c,d).length;}
+function groupRepresentative(group,d){const main=group.find(c=>c.id===logicalId(c))||group[0];const active=group.filter(c=>c.status==='active');const due=active.filter(c=>activeDue(c,d));const preview=active.filter(c=>activePreview(c,d));const pick=pool=>pool.find(c=>c.id===main.id)||pool[0];return pick(due)||pick(preview)||pick(active)||main;}
+function displayCards(d=localDate()){return groupedCards().map(group=>groupRepresentative(group,d));}
+function groupPlanHTML(c){const active=cardGroup(c).filter(x=>x.status==='active');return (active.length?active:[c]).map(x=>'<p>'+(cardGroup(c).length>1?escapeHtml(x.id)+' · ':'')+'D0：'+escapeHtml(x.addedOn)+'　D1：'+stageDate(x,1)+'　D3：'+stageDate(x,3)+'　D7：'+stageDate(x,7)+'</p>'+(x.pendingExtras.length?'<p>额外加练：'+normalizedExtras(x).join('、')+'</p>':'')).join('');}
 let currentTab='review';
 let revealed=false;
 let currentCardId=null;
@@ -4271,26 +4284,30 @@ function pendingAfterD7(c){return normalizedExtras(c).length>0;}
 function tidyArchives(date){let changed=false;for(const c of state.cards){if(c.status!=='active')continue;const beyond=daysFrom(c.addedOn,date)>7;const d7Done=c.completedStages.includes(7);if((beyond||d7Done)&&!pendingAfterD7(c)){
  c.status='archived';c.archivedAt=nowText();c.archiveReason=(d7Done?'D7完成归档':'D7期限到期归档');changed=true;
  }}if(changed)save();}
-function previewCards(date){return displayCards().filter(c=>c.status==='active'&&c.addedOn===date&&!c.previewedOn&&!baseDue(c,date).length&&!extraDue(c,date).length);}
-function dueCards(date){return displayCards().filter(c=>c.status==='active'&&(baseDue(c,date).length||extraDue(c,date).length)).sort((a,b)=>nextDueDate(a).localeCompare(nextDueDate(b))||a.addedOn.localeCompare(b.addedOn));}
-function nextDueDate(c){const future=[...([1,3,7].filter(n=>!c.completedStages.includes(n)&&n+0<=7).map(n=>stageDate(c,n))),...normalizedExtras(c)];return future.sort()[0]||'';}
-function dueDetails(c,date){const stages=baseDue(c,date);const extras=extraDue(c,date);let texts=stages.map(n=>'D'+n);if(extras.length)texts.push('遗忘加练');return texts.join(' + ');}
+function previewCards(date){return displayCards(date).filter(c=>activePreview(c,date));}
+function dueCards(date){return displayCards(date).filter(c=>activeDue(c,date)).sort((a,b)=>nextDueDate(a).localeCompare(nextDueDate(b))||a.addedOn.localeCompare(b.addedOn));}
+function nextDueDate(c){const future=cardGroup(c).filter(x=>x.status==='active').flatMap(x=>[...([1,3,7].filter(n=>!x.completedStages.includes(n)&&!x.completedStages.includes(7)&&daysFrom(x.addedOn,localDate())<=7).map(n=>stageDate(x,n))),...normalizedExtras(x),...(activePreview(x,localDate())?[x.addedOn]:[])]);return future.sort()[0]||'';}
+function dueDetails(c,date){const group=cardGroup(c).filter(x=>x.status==='active');const stages=[...new Set(group.flatMap(x=>baseDue(x,date)))].sort((a,b)=>a-b);const extras=group.flatMap(x=>extraDue(x,date));let texts=stages.map(n=>'D'+n);if(extras.length)texts.push('遗忘加练');if(group.some(x=>activePreview(x,date)))texts.push('D0预习');return texts.join(' + ');}
 function toast(message){let n=el('toast');n.textContent=message;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),3000);}
-function record(c,rating){const day=localDate();const stages=baseDue(c,day);const extras=extraDue(c,day);const isPreview=c.addedOn===day&&!c.previewedOn&&stages.length===0&&extras.length===0;
- if(rating!=='kill'&&stages.length===0&&extras.length===0&&!isPreview){toast('这张卡今天没有待复习任务');return;}
- if(rating==='kill'){
-  c.status='killed';c.archivedAt=nowText();c.archiveReason='主动斩卡';c.pendingExtras=[];
- }else{
-  if(isPreview)c.previewedOn=day;
-  c.completedStages=[...new Set([...c.completedStages,...stages])].sort((a,b)=>a-b);
-  c.pendingExtras=c.pendingExtras.filter(d=>!extras.includes(d));
-  if(rating==='forgot'&&(stages.some(n=>n>=3)||extras.length>0)){
-   const tomorrow=addDays(day,1);if(!c.pendingExtras.includes(tomorrow))c.pendingExtras.push(tomorrow);
+function record(c,rating){
+ const day=localDate(),stamp=nowText(),group=cardGroup(c),grouped=group.length>1;
+ const targets=group.filter(x=>x.status==='active'&&(rating==='kill'||activeDue(x,day)||activePreview(x,day)));
+ if(!targets.length){toast('这张卡今天没有待复习任务');return;}
+ const event=logicalId(c)+'@'+stamp;let addExtra=false,onlyPreview=true;
+ for(const x of targets){
+  const stages=baseDue(x,day),extras=extraDue(x,day),isPreview=activePreview(x,day);
+  if(!isPreview)onlyPreview=false;
+  if(rating==='kill'){x.status='killed';x.archivedAt=stamp;x.archiveReason='主动斩卡';x.pendingExtras=[];}
+  else{
+   if(isPreview)x.previewedOn=day;
+   x.completedStages=[...new Set([...x.completedStages,...stages])].sort((a,b)=>a-b);
+   x.pendingExtras=x.pendingExtras.filter(d=>!extras.includes(d));
+   if(rating==='forgot'&&(stages.some(n=>n>=3)||extras.length>0)){const tomorrow=addDays(day,1);if(!x.pendingExtras.includes(tomorrow))x.pendingExtras.push(tomorrow);addExtra=true;}
   }
+  x.history.push({on:day,at:stamp,rating,stages:isPreview?['D0预习']:stages.map(n=>'D'+n),extra:extras,...(grouped?{dedupEvent:event}:{})});
  }
- c.history.push({on:day,at:nowText(),rating,stages:isPreview?['D0预习']:stages.map(n=>'D'+n),extra:extras});
  save();tidyArchives(day);revealed=false;currentCardId=null;render();
- toast(rating==='kill'?'已斩卡：不再安排复习':isPreview?'预习已记录：D1 正式复习日期不变':rating==='forgot'&&(stages.some(n=>n>=3)||extras.length)?'已记录遗忘：明天额外加练一次':rating==='forgot'?'已记录遗忘：下次仍按 D3 复习':'已记录记得');
+ toast(rating==='kill'?'已斩卡：不再安排复习':onlyPreview?'预习已记录：D1 正式复习日期不变':rating==='forgot'&&addExtra?'已记录遗忘：明天额外加练一次':rating==='forgot'?'已记录遗忘：下次仍按原计划复习':'已记录记得');
 }
 function chooseNext(){const date=localDate();const due=dueCards(date);const d=due.length?due:previewCards(date);if(!d.length){currentCardId=null;return null;}let c=d.find(x=>x.id===currentCardId)||d[0];if(c.id!==currentCardId){currentCardId=c.id;revealed=false;}return c;}
 function renderReview(){const today=localDate();const due=dueCards(today);const previews=previewCards(today);const total=due.length+previews.length;
@@ -4298,21 +4315,22 @@ function renderReview(){const today=localDate();const due=dueCards(today);const 
  el('reviewSub').textContent=due.length?'先看正面回忆，再点击卡片翻面；记录你今天的真实掌握情况。':previews.length?'这 '+previews.length+' 张是今天添加的新卡（D0），可以立即开始；D1 / D3 / D7 仍按原日期复习。':'当前没有到期任务，可去「复习日历」查看下一次安排。';
  const queue=el('todayQueue');queue.replaceChildren();
  if(total){const wrap=document.createElement('div');wrap.className='queue';const heading=document.createElement('div');heading.className='queue-title';heading.textContent='今日学习清单 · '+total+' 张（'+due.length+' 张到期复习，'+previews.length+' 张 D0 新卡）';wrap.appendChild(heading);
- const list=document.createElement('div');list.className='queue-list';[...due,...previews].forEach((c,i)=>{const line=document.createElement('div');const kind=due.includes(c)?dueDetails(c,today):'D0 新卡';line.textContent=(i+1)+'. ['+kind+'] '+c.front.split('\n')[0];list.appendChild(line);});wrap.appendChild(list);queue.appendChild(wrap);}
+ const list=document.createElement('div');list.className='queue-list';[...due,...previews].forEach((c,i)=>{const line=document.createElement('div');const kind=due.includes(c)?dueDetails(c,today):'D0 新卡';line.textContent=(i+1)+'. ['+kind+'] '+cardFront(c).split('\n')[0];list.appendChild(line);});wrap.appendChild(list);queue.appendChild(wrap);}
  const area=el('reviewArea');area.replaceChildren();const c=chooseNext();if(!c){const div=document.createElement('div');div.className='empty';div.innerHTML='<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#087f72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><h3>今天已经没有待复习的卡片</h3><p>D1 / D3 / D7 按每张卡的添加日独立计算。</p>';area.appendChild(div);return;}
  const count=el('statDone').textContent;const isPreview=c.addedOn===today&&!c.previewedOn&&!baseDue(c,today).length&&!extraDue(c,today).length;const progress=document.createElement('p');progress.className='subtext';progress.textContent=isPreview?'D0 新卡预习 · 今天只熟悉题目，不影响 D1 / D3 / D7':'本张任务：'+dueDetails(c,today)+' · 本日待复习 '+due.length+' 张 · 今日已完成 '+count+' 次';area.appendChild(progress);
- const btn=document.createElement('button');btn.className='flash'+(revealed?' is-back':'');btn.setAttribute('aria-label',revealed?'答案：点击返回问题':'问题：点击翻面看答案');const top=document.createElement('div');top.className='top';top.textContent=revealed?'背面 · 核心答案':'正面 · 先尝试回答';const content=document.createElement('div');content.className='content';content.textContent=revealed?c.back:c.front;const bottom=document.createElement('div');bottom.className='bottom';bottom.textContent=revealed?'再点一次可返回题目':'轻点卡片翻面查看答案';btn.append(top,content,bottom);btn.addEventListener('click',()=>{revealed=!revealed;renderReview();});area.appendChild(btn);
+ const btn=document.createElement('button');btn.className='flash'+(revealed?' is-back':'');btn.setAttribute('aria-label',revealed?'答案：点击返回问题':'问题：点击翻面看答案');const top=document.createElement('div');top.className='top';top.textContent=revealed?'背面 · 核心答案':'正面 · 先尝试回答';const content=document.createElement('div');content.className='content';content.textContent=revealed?cardBack(c):cardFront(c);const bottom=document.createElement('div');bottom.className='bottom';bottom.textContent=revealed?'再点一次可返回题目':'轻点卡片翻面查看答案';btn.append(top,content,bottom);btn.addEventListener('click',()=>{revealed=!revealed;renderReview();});area.appendChild(btn);
  const actions=document.createElement('div');actions.className='actions';[['forgot','不记得','forgot'],['remember','记得','remember'],['kill','斩卡','kill']].forEach(([className,label,rating])=>{const b=document.createElement('button');b.className='btn '+className;b.textContent=label;b.disabled=rating!=='kill'&&!revealed;b.addEventListener('click',()=>record(c,rating));actions.appendChild(b);});area.appendChild(actions);
- const note=document.createElement('p');note.className='answer-note';note.textContent='添加日 D0：'+c.addedOn+' ｜ D1 '+stageDate(c,1)+' ｜ D3 '+stageDate(c,3)+' ｜ D7 '+stageDate(c,7);area.appendChild(note);
+ const note=document.createElement('p');note.className='answer-note';note.textContent='添加日 D0：'+c.addedOn+' ｜ D1 '+stageDate(c,1)+' ｜ D3 '+stageDate(c,3)+' ｜ D7 '+stageDate(c,7)+(cardGroup(c).length>1?' ｜ 已合并重复卡，同日到期任务一次作答':'');area.appendChild(note);
 }
-function completedToday(){let n=0;const today=localDate();for(const c of displayCards())for(const h of c.history||[])if(h.on===today)n++;return n;}
+function completedToday(){let n=0;const seen=new Set(),today=localDate();for(const c of filteredOriginalCards())for(const h of c.history||[])if(h.on===today){if(h.dedupEvent){if(seen.has(h.dedupEvent))continue;seen.add(h.dedupEvent);}n++;}return n;}
 function renderStats(){const today=localDate();el('statDue').textContent=dueCards(today).length+previewCards(today).length;el('statActive').textContent=displayCards().filter(c=>c.status==='active').length;el('statArchived').textContent=displayCards().filter(c=>c.status!=='active').length;el('statDone').textContent=completedToday();}
-function futureCount(date){return displayCards().filter(c=>{if(c.status!=='active')return false;const delta=daysFrom(c.addedOn,date);const planned=delta<=7&&[1,3,7].some(n=>!c.completedStages.includes(n)&&stageDate(c,n)===date);const extra=c.pendingExtras.includes(date);const preview=c.addedOn===date&&!c.previewedOn;return planned||extra||preview;}).length;}
+function futureCount(date){return groupedCards().filter(group=>group.some(c=>{if(c.status!=='active')return false;const delta=daysFrom(c.addedOn,date);const planned=delta<=7&&[1,3,7].some(n=>!c.completedStages.includes(n)&&stageDate(c,n)===date);const extra=c.pendingExtras.includes(date);const preview=c.addedOn===date&&!c.previewedOn;return planned||extra||preview;})).length;}
 function renderPlan(){let html='';const today=localDate();for(let i=0;i<14;i++){const d=addDays(today,i);const n=futureCount(d);html+='<div class="day-box '+(i===0?'today':'')+'"><div class="day">'+(i===0?'今天 · ':'')+shortDay(d)+'</div><strong>'+n+' <small>张</small></strong><small>'+(n?'待复习':'无任务')+'</small></div>';}el('planGrid').innerHTML=html;
- const active=displayCards().filter(c=>c.status==='active').sort((a,b)=>a.addedOn.localeCompare(b.addedOn));el('planTable').innerHTML=active.length?active.map((c,i)=>'<div class="item" style="margin-top:9px"><div><span class="pill">#'+(i+1)+'</span> <strong>'+escapeHtml(c.front)+'</strong></div><p>D0：'+escapeHtml(c.addedOn)+'　D1：'+stageDate(c,1)+'　D3：'+stageDate(c,3)+'　D7：'+stageDate(c,7)+'</p>'+(c.pendingExtras.length?'<p>额外加练：'+normalizedExtras(c).join('、')+'</p>':'')+'</div>').join(''):'<p class="subtext">当前没有计划中的卡片。</p>';}
-function historyHTML(c){if(!c.history.length)return '';return '<details class="history"><summary>查看 '+c.history.length+' 次复习记录</summary><ul>'+c.history.map(h=>'<li>'+escapeHtml(h.on)+' · '+(h.rating==='remember'?'记得':h.rating==='forgot'?'不记得':'斩卡')+' · '+(h.stages.length?h.stages.join('+'):'')+(h.extra.length?' 加练':'')+'</li>').join('')+'</ul></details>';}
-function renderLists(){const active=displayCards().filter(c=>c.status==='active');const archives=displayCards().filter(c=>c.status!=='active');el('allNum').textContent=active.length+' 张';el('allList').innerHTML=active.length?active.map(c=>'<article class="item"><h3>'+escapeHtml(c.front)+'</h3><p>答案：'+escapeHtml(c.back)+'</p><div class="tags"><span class="pill">D0 '+escapeHtml(c.addedOn)+'</span><span class="pill green">下次 '+(nextDueDate(c)||'无')+'</span>'+(c.pendingExtras.length?'<span class="pill red">待加练 '+normalizedExtras(c).join('、')+'</span>':'')+'</div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">没有未归档卡片，可新增闪卡。</p>';
- el('archiveList').innerHTML=archives.length?archives.map(c=>'<article class="item"><h3>'+escapeHtml(c.front)+'</h3><p>答案：'+escapeHtml(c.back)+'</p><div class="tags"><span class="pill gray">'+escapeHtml(c.archiveReason||'已归档')+'</span><span class="pill gray">D0 '+escapeHtml(c.addedOn)+'</span></div><div class="item-actions"><button class="btn textbtn" data-restore="'+escapeHtml(c.id)+'">恢复到复习计划</button></div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">还没有归档或斩掉的卡片。</p>';
+ const active=displayCards().filter(c=>c.status==='active').sort((a,b)=>a.addedOn.localeCompare(b.addedOn));el('planTable').innerHTML=active.length?active.map((c,i)=>'<div class="item" style="margin-top:9px"><div><span class="pill">#'+(i+1)+'</span> <strong>'+escapeHtml(cardFront(c))+'</strong></div>'+groupPlanHTML(c)+'</div>').join(''):'<p class="subtext">当前没有计划中的卡片。</p>';}
+function originalHistoryHTML(c,label){if(!c.history.length)return '';return '<details class="history"><summary>'+escapeHtml(label)+' '+c.history.length+' 次复习记录</summary><ul>'+c.history.map(h=>'<li>'+escapeHtml(h.on)+' · '+(h.rating==='remember'?'记得':h.rating==='forgot'?'不记得':'斩卡')+' · '+(h.stages.length?h.stages.join('+'):'')+(h.extra.length?' 加练':'')+'</li>').join('')+'</ul></details>';}
+function historyHTML(c){const group=cardGroup(c);if(group.length===1)return originalHistoryHTML(c,'查看');return '<details class="history"><summary>已合并 '+group.length+' 张原卡（原文、D0及历史保留）</summary>'+group.map(x=>'<div><b>'+escapeHtml(x.id)+'</b> · D0 '+escapeHtml(x.addedOn)+' · '+escapeHtml(x.status==='active'?'计划中':x.archiveReason||'已归档')+'<details><summary>原卡内容</summary><p>'+escapeHtml(x.front)+'</p><p>'+escapeHtml(x.back)+'</p></details>'+originalHistoryHTML(x,'查看')+'</div>').join('')+'</details>';}
+function renderLists(){const active=displayCards().filter(c=>c.status==='active');const archives=displayCards().filter(c=>c.status!=='active');el('allNum').textContent=active.length+' 张';el('allList').innerHTML=active.length?active.map(c=>'<article class="item"><h3>'+escapeHtml(cardFront(c))+'</h3><p>答案：'+escapeHtml(cardBack(c))+'</p><div class="tags"><span class="pill">D0 '+escapeHtml(c.addedOn)+'</span><span class="pill green">下次 '+(nextDueDate(c)||'无')+'</span>'+(cardGroup(c).some(x=>x.status==='active'&&x.pendingExtras.length)?'<span class="pill red">待加练 '+[...new Set(cardGroup(c).filter(x=>x.status==='active').flatMap(x=>normalizedExtras(x)))].sort().join('、')+'</span>':'')+'</div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">没有未归档卡片，可新增闪卡。</p>';
+ el('archiveList').innerHTML=archives.length?archives.map(c=>'<article class="item"><h3>'+escapeHtml(cardFront(c))+'</h3><p>答案：'+escapeHtml(cardBack(c))+'</p><div class="tags"><span class="pill gray">'+escapeHtml(c.archiveReason||'已归档')+'</span><span class="pill gray">D0 '+escapeHtml(c.addedOn)+'</span></div><div class="item-actions"><button class="btn textbtn" data-restore="'+escapeHtml(c.id)+'">恢复到复习计划</button></div>'+historyHTML(c)+'</article>').join(''):'<p class="subtext">还没有归档或斩掉的卡片。</p>';
  el('archiveList').querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click',()=>{const c=state.cards.find(c=>c.id===b.dataset.restore);if(!c)return;c.status='active';c.archivedAt=null;c.archiveReason=null;const today=localDate();
  // 已过 D7 时恢复卡片：将其作为今天的全新 D0，避免恢复后立即再次被归档。
  if(daysFrom(c.addedOn,today)>7||c.completedStages.includes(7)){
@@ -4333,7 +4351,7 @@ el('snapshotBtn').addEventListener('click',()=>{
  const blob=new Blob([output],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='错题闪卡_完整副本_'+localDate()+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('已生成自带卡片及复习记录的 HTML 副本');
 });
 el('importBtn').addEventListener('click',()=>el('importFile').click());
-el('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||parsed.schema!=='internal_medicine_review_day137'||!Array.isArray(parsed.cards)||!parsed.cards.every(validateCard))throw Error('请导入内科学闪卡的 JSON 备份');if(!confirm('确定导入？将用备份替换本设备当前的全部卡片和复习记录。'))return;state={version:1,cards:parsed.cards};mergeBuiltInCards();save();render();selectTab('all');toast('已成功导入 '+state.cards.length+' 张卡片');}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}});
+el('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||parsed.schema!=='internal_medicine_review_day137'||!Array.isArray(parsed.cards)||!parsed.cards.every(validateCard))throw Error('请导入内科学闪卡的 JSON 备份');if(!confirm('确定导入？将用备份替换本设备当前的全部卡片和复习记录。'))return;state={version:1,cards:parsed.cards};mergeBuiltInCards();save();render();selectTab('all');toast('已成功导入 '+displayCards().length+' 个当前科目知识组（原始记录保留）');}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}});
 el('subjectFilter').value=subjectFilter;
 el('subjectFilter').addEventListener('change',e=>{subjectFilter=e.target.value;currentCardId=null;revealed=false;render();});
 load();render();
