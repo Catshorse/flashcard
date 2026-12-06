@@ -27,7 +27,7 @@ form{display:grid;gap:11px}label{display:block;color:#3f526e;font-weight:700;fon
  <div class="meta"><span class="chip">只记核心知识点</span><span class="chip">本机自动保存</span><span class="chip">支持导出备份</span><span class="chip">按北京时间安排自然日</span></div>
 </div></header>
 <main class="wrap main">
-<div class="surface" style="padding:12px 16px"><div class="row"><label for="subjectFilter" style="margin:0">科目集合</label><select id="subjectFilter" aria-label="科目集合" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="all">全部科目</option><option value="im-cardio">内科学 · 循环系统</option><option value="surg-general">外科学</option><option value="im-digestive">内科学 · 消化系统</option><option value="physiology">生理学</option><option value="obgyn">妇产科</option><option value="other">其他 / 自建卡</option></select></div></div>
+<div class="surface" style="padding:12px 16px"><div class="row"><label for="subjectFilter" style="margin:0">科目集合</label><select id="subjectFilter" aria-label="科目集合" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="all">全部科目</option><option value="im-cardio">内科学 · 循环系统</option><option value="surg-general">外科学</option><option value="im-digestive">内科学 · 消化系统</option><option value="physiology">生理学</option><option value="obgyn">妇产科</option><option value="diagnostics">诊断学</option><option value="other">其他 / 自建卡</option></select></div></div>
 <div class="stats"><div class="stat strong"><div class="num" id="statDue">0</div><div class="title">今日待学习</div></div><div class="stat"><div class="num" id="statActive">0</div><div class="title">计划中</div></div><div class="stat"><div class="num" id="statArchived">0</div><div class="title">已归档 / 斩卡</div></div><div class="stat"><div class="num" id="statDone">0</div><div class="title">今日已完成</div></div></div>
 <nav class="tabs" role="tablist" aria-label="闪卡功能"><button class="tab" data-tab="review" role="tab" aria-selected="true">今日复习</button><button class="tab" data-tab="plan" role="tab" aria-selected="false">复习日历</button><button class="tab" data-tab="all" role="tab" aria-selected="false">全部闪卡</button><button class="tab" data-tab="archive" role="tab" aria-selected="false">归档 / 斩卡</button><button class="tab" data-tab="add" role="tab" aria-selected="false">新增 / 备份</button></nav>
 <section class="section current" id="section-review" role="tabpanel">
@@ -3962,8 +3962,8 @@ const initialCards=[
 },
 {
   "id": "obgyn-073",
-  "front": "妊娠期生理性心脏杂音有什么特点？为什么是收缩期而非舒张期？",
-  "back": "水管没坏，只是水流太急。妊娠期血容量、心输出量增加，高动力血流可在心脏瓣膜口形成湍流，出现Ⅰ～Ⅱ级柔和吹风样收缩期杂音（常于心底部或心尖区听到），产后多逐渐消失。舒张期杂音通常需要评估器质性心脏病，不能简单归为妊娠生理改变。",
+  "front": "妊娠期生理性心脏杂音有什么特点？为什么第三心音、轻柔收缩期杂音、心律不齐不能单独确诊器质性心脏病？",
+  "back": "水管没坏，只是水流太急。妊娠期血容量、心输出量增加，高动力血流可在心脏瓣膜口形成湍流，出现Ⅰ～Ⅱ级柔和吹风样收缩期杂音（常于心底部或心尖区听到），产后多逐渐消失。舒张期杂音通常需要评估器质性心脏病，不能简单归为妊娠生理改变。\n诊断学第一批：单凭第三心音、心尖部柔和收缩期杂音、低强度杂音或心律不齐，不能确诊器质性心脏病。儿童、年轻成人可有生理性S₃（详见心内086）；运动、妊娠、贫血等可出现流量性杂音；年轻人可有呼吸性窦性心律不齐（吸气心率快、呼气心率慢，自主神经调节），记：节奏不整齐，不代表零件坏了。轻柔杂音也不能排除器质性病变。原题最佳答案为心尖部舒张期隆隆样杂音，提示二尖瓣狭窄（见心内062）；具体结构病变需超声心动图等确认，单凭听诊不能严格确诊。",
   "addedOn": "2026-12-05",
   "addedAt": "2026-12-05T21:42:00+08:00"
 },
@@ -4190,11 +4190,25 @@ const initialCards=[
   "back": "双胎三大负担：供养、空间、胎盘。供养负担增大：胎儿生长受限（FGR，旧称IUGR）、母体贫血等；空间负担：子宫过度伸展，孕期易提前发动宫缩、早产及胎膜早破，产后易宫缩乏力和出血。橡皮筋拉得太长，提前触发分娩，产后回缩无力。胎盘及胚胎因素：前置胎盘风险增加（附着范围等因素）、胎儿畸形风险增加（尤其单卵/单绒毛膜双胎）、妊娠期高血压疾病等。核心反选题：双胎易早产而非过期妊娠；子宫整体大不代表单个胎儿都长得大。",
   "addedOn": "2026-12-06",
   "addedAt": "2026-12-06"
+},
+{
+  "id": "diagnostics-001",
+  "front": "浅反射与深反射的本质区别是什么？常见浅反射有哪些？为什么跖反射与跟腱反射不属于同一类？",
+  "back": "不要看哪里动，要看刺激哪里。浅反射：刺激皮肤或黏膜，常见角、腹、睾、跖、肛（角膜、腹壁、提睾、跖、肛门反射）。深反射：刺激肌腱、肌肉等深部组织；典型腱反射以叩击肌腱引起肌肉牵张，感受器是肌梭，核心单突触（机制见生理031）。划足底皮肤引起足趾跖屈＝跖反射（浅）；叩击跟腱引起足跖屈＝跟腱反射（深）。",
+  "addedOn": "2026-12-06",
+  "addedAt": "2026-12-06"
+},
+{
+  "id": "diagnostics-002",
+  "front": "传统诊断学扁桃体肿大如何分为三度？",
+  "back": "一不过弓，二过弓，三到中线。Ⅰ度：不超过咽腭弓；Ⅱ度：超过咽腭弓，但未达到咽后壁中线；Ⅲ度：达到或超过咽后壁中线。旧题以咽腭弓、中线为解剖标志，采用传统三度分法，不混用其他分级。",
+  "addedOn": "2026-12-06",
+  "addedAt": "2026-12-06"
 }
 ].map(x=>({...x,addedOn:x.addedOn||SEED_DATE,addedAt:x.addedAt||SEED_TIME,status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]}));
 let state={version:1,cards:[]};
 let subjectFilter='all';
-const subjectPrefixes=['im-cardio','surg-general','im-digestive','physiology','obgyn'];
+const subjectPrefixes=['im-cardio','surg-general','im-digestive','physiology','obgyn','diagnostics'];
 // 保守去重：历史卡原文、ID、D0、复习状态与历史不删除。同一知识组在同一天只展示一次，原各卡排期继续独立计算。
 const mergedCardAliases=Object.freeze({"im-cardio-030":"im-cardio-095","im-cardio-031":"im-cardio-095","im-cardio-032":"im-cardio-095","im-cardio-048":"im-cardio-095","im-cardio-033":"im-cardio-035","im-cardio-074":"im-cardio-073","surg-general-044":"surg-general-045","surg-general-052":"surg-general-046","surg-general-053":"surg-general-046","surg-general-051":"surg-general-063","surg-general-068":"surg-general-069","im-digestive-004":"im-digestive-136"});
 function logicalId(c){return mergedCardAliases[c.id]||c.id;}
