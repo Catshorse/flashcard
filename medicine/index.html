@@ -27,7 +27,7 @@ form{display:grid;gap:11px}label{display:block;color:#3f526e;font-weight:700;fon
  <div class="meta"><span class="chip">只记核心知识点</span><span class="chip">本机自动保存</span><span class="chip">支持导出备份</span><span class="chip">按北京时间安排自然日</span></div>
 </div></header>
 <main class="wrap main">
-<div class="surface" style="padding:12px 16px"><div class="row"><label for="subjectFilter" style="margin:0">科目集合</label><select id="subjectFilter" aria-label="科目集合" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="all">全部科目</option><option value="im-cardio">内科学 · 循环系统</option><option value="surg-general">外科学</option><option value="im-digestive">内科学 · 消化系统</option><option value="physiology">生理学</option><option value="obgyn">妇产科</option><option value="diagnostics">诊断学</option><option value="other">其他 / 自建卡</option></select></div></div>
+<div class="surface" style="padding:12px 16px"><div class="row"><label for="subjectFilter" style="margin:0">科目集合</label><select id="subjectFilter" aria-label="科目集合" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="all">全部科目</option><option value="im-cardio">内科学 · 循环系统</option><option value="surg-general">外科学</option><option value="im-digestive">内科学 · 消化系统</option><option value="im-respiratory">内科学 · 呼吸系统</option><option value="physiology">生理学</option><option value="obgyn">妇产科</option><option value="diagnostics">诊断学</option><option value="other">其他 / 自建卡</option></select></div></div>
 <div class="stats"><div class="stat strong"><div class="num" id="statDue">0</div><div class="title">今日待学习</div></div><div class="stat"><div class="num" id="statActive">0</div><div class="title">计划中</div></div><div class="stat"><div class="num" id="statArchived">0</div><div class="title">已归档 / 斩卡</div></div><div class="stat"><div class="num" id="statDone">0</div><div class="title">今日已完成</div></div></div>
 <nav class="tabs" role="tablist" aria-label="闪卡功能"><button class="tab" data-tab="review" role="tab" aria-selected="true">今日复习</button><button class="tab" data-tab="plan" role="tab" aria-selected="false">复习日历</button><button class="tab" data-tab="all" role="tab" aria-selected="false">全部闪卡</button><button class="tab" data-tab="archive" role="tab" aria-selected="false">归档 / 斩卡</button><button class="tab" data-tab="add" role="tab" aria-selected="false">新增 / 备份</button></nav>
 <section class="section current" id="section-review" role="tabpanel">
@@ -4354,8 +4354,8 @@ const initialCards=[
   },
   {
     "id": "diagnostics-024",
-    "front": "慢性支气管炎的经典临床诊断时间标准是什么？",
-    "back": "3个月×2年：慢性或反复咳嗽、咳痰或伴喘息，每年持续至少3个月，连续2年或以上，并排除其他可致相似症状的疾病。有明确客观检查依据时不足3个月亦可考虑诊断；不等同于COPD的肺功能诊断标准。",
+    "front": "慢性支气管炎的经典临床诊断时间标准是什么？ ",
+    "back": "3个月×2年：慢性或反复咳嗽、咳痰或伴喘息，每年持续至少3个月，连续2年或以上，并排除其他可致相似症状的疾病。有明确客观检查依据时不足3个月亦可考虑诊断；不等同于COPD的肺功能诊断标准。\n呼吸第一批：记忆：慢支三月两年，先月后年，数字倒数3、2。",
     "addedOn": "2026-12-06",
     "addedAt": "2026-12-06"
   },
@@ -4592,8 +4592,8 @@ const initialCards=[
   },
   {
     "id": "diagnostics-058",
-    "front": "支气管通畅时肺实变的四大典型体征是什么？病理性支气管呼吸音与湿啰音有何本质区别？",
-    "back": "典型四项：语颤增强、叩诊浊音或实音、病理性支气管呼吸音、局部湿啰音（可有，并非必现）；另可见患侧呼吸运动减弱、语音共振增强。肺泡内气体被渗出物等替代，肺组织致密且气道通畅→传音增强。支气管呼吸音是原有大气道声音传得更清楚；湿啰音是气道分泌物中气泡破裂或闭合小气道/肺泡突然开放产生的新附加音。记：原有声音传得更清楚 vs 产生新声音。语颤单项机制见诊断022，正常呼吸音分布见诊断016。",
+    "front": "支气管通畅时肺实变的四大典型体征是什么？病理性支气管呼吸音与湿啰音有何本质区别？ 为何下叶肺炎可表现为上腹痛？",
+    "back": "典型四项：语颤增强、叩诊浊音或实音、病理性支气管呼吸音、局部湿啰音（可有，并非必现）；另可见患侧呼吸运动减弱、语音共振增强。肺泡内气体被渗出物等替代，肺组织致密且气道通畅→传音增强。支气管呼吸音是原有大气道声音传得更清楚；湿啰音是气道分泌物中气泡破裂或闭合小气道/肺泡突然开放产生的新附加音。记：原有声音传得更清楚 vs 产生新声音。语颤单项机制见诊断022，正常呼吸音分布见诊断016。\n呼吸第一批：下叶肺炎累及膈胸膜可产生上腹牵涉痛；深呼吸痛加重＋局部语颤增强＋发热、中性粒细胞增高→考虑肺炎，题库首选胸片。记：下肺发炎，上腹喊疼；呼吸牵动疼痛，优先想到胸膜。",
     "addedOn": "2026-12-07",
     "addedAt": "2026-12-07"
   },
@@ -4725,8 +4725,8 @@ const initialCards=[
   },
   {
     "id": "diagnostics-077",
-    "front": "肺结核早期浸润性病变典型X线表现是什么？渗出、增殖、空洞、纤维化、钙化如何记忆？ 肺结核原发综合征由哪三部分组成？原发灶早期表现是什么？ 浸润型（继发性）肺结核好发部位是什么？",
-    "back": "传统题库早期选渗出：边缘模糊云絮状影；增殖：较清楚结节影（肉芽肿）；空洞：组织破坏后透亮区；纤维化：条索状影；钙化：高密度影。记：先渗水，再围墙；破坏成洞，修复留疤。各种病变可同时存在，并非固定顺序。\n第二十一批：肺内原发灶（早期典型渗出性病变）＋引流淋巴管炎＋肺门或区域淋巴结结核，典型X线呈哑铃状阴影。记：两头是病灶，中间是通道；早期先渗水。结核肉芽肿是增殖性病变，不等同于早期原发灶的典型影像。\n第二十三批：传统题库首选肺尖或锁骨下区；完整好发部位为上叶尖段、后段及下叶背段。结核分枝杆菌为需氧菌，较高氧分压和相对较弱的淋巴引流被认为与该分布有关，非唯一确定机制。记：结核菌爱氧，喜欢往肺顶上跑。下叶背段也可好发，原题B为传统最佳答案。",
+    "front": "肺结核早期浸润性病变典型X线表现是什么？渗出、增殖、空洞、纤维化、钙化如何记忆？ 肺结核原发综合征由哪三部分组成？原发灶早期表现是什么？ 浸润型（继发性）肺结核好发部位是什么？ 肺结核原发/继发、涂阳/涂阴、初治/复治三维度如何区分？",
+    "back": "传统题库早期选渗出：边缘模糊云絮状影；增殖：较清楚结节影（肉芽肿）；空洞：组织破坏后透亮区；纤维化：条索状影；钙化：高密度影。记：先渗水，再围墙；破坏成洞，修复留疤。各种病变可同时存在，并非固定顺序。\n第二十一批：肺内原发灶（早期典型渗出性病变）＋引流淋巴管炎＋肺门或区域淋巴结结核，典型X线呈哑铃状阴影。记：两头是病灶，中间是通道；早期先渗水。结核肉芽肿是增殖性病变，不等同于早期原发灶的典型影像。\n第二十三批：传统题库首选肺尖或锁骨下区；完整好发部位为上叶尖段、后段及下叶背段。结核分枝杆菌为需氧菌，较高氧分压和相对较弱的淋巴引流被认为与该分布有关，非唯一确定机制。记：结核菌爱氧，喜欢往肺顶上跑。下叶背段也可好发，原题B为传统最佳答案。\n呼吸第一批：原发型可有原发综合征；继发型典型肺尖/上叶后段/下叶背段浸润及空洞；急性血行播散型典型双肺粟粒结节三均匀（大小、密度、分布）。原继看病灶与感染机制，阴阳看痰涂片，初复看抗结核治疗史（传统新患者未治或治疗不足1个月；复治还涉及复发、失败等）。继发型完全可以初治，潜伏感染可能无既往病史。抗酸涂片阳性不能独立确认菌种，结合分子检测或培养。",
     "addedOn": "2026-12-07",
     "addedAt": "2026-12-07"
   },
@@ -4785,11 +4785,53 @@ const initialCards=[
     "back": "肌肉、韧带劳损或炎症；颈椎增生性关节炎；结核或肿瘤浸润致骨质破坏；外伤、骨折或关节脱位；颈椎间盘突出亦可因疼痛、肌肉痉挛及神经受压导致活动受限。记：肌、骨、关节、椎间盘，任何一处出了问题都可能影响活动。原题反选D椎间盘脱出，题库列举口径有争议，不应记为椎间盘突出不能引起活动受限。参考Merck Manual cervical disc herniation及USC Spine Center herniated disc。",
     "addedOn": "2026-12-07",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-001",
+    "front": "肺炎链球菌主要致病因素是什么？与内毒素有何区别？",
+    "back": "多糖荚膜抗吞噬，帮助细菌逃避免疫清除（题库选荚膜）。革兰阳性菌无革兰阴性菌LPS内毒素；亦有肺炎球菌溶血素等毒力因子，不能记为不产生任何毒素。记：肺炎球菌穿着防弹衣——多糖荚膜。典型铁锈色痰等见诊断023。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-002",
+    "front": "医院获得性肺炎主要感染途径？吸入性与血源性肺脓肿的经典病原体如何区分？",
+    "back": "HAP主要为定植菌随口咽分泌物微误吸入下呼吸道；吸入性肺脓肿经典为口腔厌氧菌，常混合感染，脓臭痰、带液平空洞；血源性肺脓肿经典金黄色葡萄球菌等。记：医院肺炎也可能是自己嘴里的细菌掉进肺里；嘴里吸进去想厌氧，血里跑过来想金葡。普通吸入性肺炎不等同肺脓肿，也不一定需额外覆盖厌氧菌。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-003",
+    "front": "肺炎抗菌治疗何时评估疗效、转口服及停药？为何不等待胸片阴影消失？",
+    "back": "临床改善往往早于影像吸收。48～72h评估疗效，无改善应重新评估病原体、并发症、替代诊断及用药，而非自动换药；临床稳定且可口服等条件满足时考虑静脉转口服；疗程按病原体、严重程度、临床稳定与并发症决定。传统军团菌疗程2～3周并非现代所有患者固定要求，合并COPD不必然延长。记：火灭了，不必等烟完全散尽才停止灭火。原题反选E等待阴影基本吸收停药。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-004",
+    "front": "慢性支气管炎典型病理改变及功能后果是什么？大量泡沫细胞是否典型？",
+    "back": "纤毛损伤、鳞状上皮化生→清痰障碍；黏液腺及杯状细胞增生→黏液增多；炎性细胞浸润、管壁损伤与重塑→气道狭窄；慢性损伤可伴平滑肌改变，非所有患者均萎缩。大量泡沫细胞非典型。记：造痰工厂扩大，扫痰工人减少，运输管道损坏。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-005",
+    "front": "慢支、肺气肿、COPD的本质区别与确诊依据？慢支患者出现脓痰、湿啰音如何判断？",
+    "back": "慢支：长期咳嗽咳痰，经典3月×2年（诊断024）；肺气肿：肺泡壁破坏、弹性回缩力降低、气体潴留（生理014）；COPD：持续气流受限，合适临床背景下支气管舒张剂后FEV₁/FVC＜0.70。长期咳痰冬季加重、近期脓痰及湿啰音提示感染性加重，不能单凭这些确诊COPD或肺气肿。记：慢支看症状时间，肺气肿看肺泡结构，慢阻肺看气流受限。原题DE为题库答案，E证据不足且C/E概念重叠。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "im-respiratory-006",
+    "front": "Ⅰ型、Ⅱ型呼吸衰竭的血气区别？慢性高碳酸血症患者为何避免无控制高浓度氧疗？",
+    "back": "经典海平面静息空气血气：Ⅰ型PaO₂＜60且PaCO₂正常或降低；Ⅱ型PaO₂＜60且PaCO₂＞50 mmHg（消化148）。慢性高碳酸血症患者高浓度氧可加重CO₂潴留及呼吸性酸中毒：①低氧性肺血管收缩解除→血流重新流向通气差区域→V/Q失调；②Haldane效应：氧合Hb携带CO₂能力降低，释放CO₂；③部分患者低氧呼吸驱动下降，非唯一或主要机制。记：氧进去了，碳排不出。风险患者通常控制氧疗目标SpO₂ 88～92%，结合血气与通气支持；危及生命的低氧不能因担心CO₂潴留而延误给氧。原题A～D均非主要原因，选E。",
+    "addedOn": "2026-12-07",
+    "addedAt": "2026-12-07"
   }
 ].map(x=>({...x,addedOn:x.addedOn||SEED_DATE,addedAt:x.addedAt||SEED_TIME,status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]}));
 let state={version:1,cards:[]};
 let subjectFilter='all';
-const subjectPrefixes=['im-cardio','surg-general','im-digestive','physiology','obgyn','diagnostics'];
+const subjectPrefixes=['im-cardio','surg-general','im-digestive','im-respiratory','physiology','obgyn','diagnostics'];
 // 保守去重：历史卡原文、ID、D0、复习状态与历史不删除。同一知识组在同一天只展示一次，原各卡排期继续独立计算。
 const mergedCardAliases=Object.freeze({"im-cardio-030":"im-cardio-095","im-cardio-031":"im-cardio-095","im-cardio-032":"im-cardio-095","im-cardio-048":"im-cardio-095","im-cardio-033":"im-cardio-035","im-cardio-074":"im-cardio-073","surg-general-044":"surg-general-045","surg-general-052":"surg-general-046","surg-general-053":"surg-general-046","surg-general-051":"surg-general-063","surg-general-068":"surg-general-069","im-digestive-004":"im-digestive-136"});
 function logicalId(c){return mergedCardAliases[c.id]||c.id;}
