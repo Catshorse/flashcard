@@ -330,8 +330,7 @@ const initialCards=[
  {"id":"marx-274","front":"资料分析：百化分常用百分数与分数如何对应？","back":"1/2=50%，1/3≈33.3%，1/4=25%，1/5=20%，1/6≈16.7%，1/7≈14.3%，1/8=12.5%，1/9≈11.1%，1/10=10%，1/11≈9.1%，1/12≈8.3%，1/16=6.25%。近似换算须看选项间距。","addedOn":"2026-12-01","addedAt":"2026-12-01T19:00:00+08:00"},
  {"id":"marx-275","front":"资料分析：已知现期量和增长率（或下降率）为1/n，如何用份数速算增减量？","back":"原来n份，增长1份后现期n+1份，下降1份后现期n−1份；增减量绝对值＝现期量÷对应份数。例：增长20%→现期÷6；下降20%→现期÷4。理解锚点：增长率是相对于原来份数，而题目给的是变化后的份数。","addedOn":"2026-12-01","addedAt":"2026-12-01T19:00:00+08:00"},
  {"id":"marx-276","front":"资料分析：已知现期量与增长量，仅比较增长率大小时，怎样省去求基期量？","back":"直接比较增长量÷现期量（不是实际增长率）。令q=增长量/现期量，则真实增长率r=q/(1−q)，两者同向变化（基期、现期均为正）。原错题：180/1000=18%＞200/1200≈16.7%，选前者；比较率不能只看增长量。","addedOn":"2026-12-01","addedAt":"2026-12-01T19:00:00+08:00"},
- {"id":"marx-277","front":"资料分析：基期比重（基期平均数）、两期比重差、平均数增长率的公式分别是什么？如何区分和调用？","back":"① 求过去占比、过去平均数：\nA/B（现期比值）× (1+b)（总体/分母增长系数）÷ (1+a)（部分/分子增长系数）\n② 求占比变化几个百分点：\nA/B（现期比重）× (a−b)（部分增长率−总体增长率）÷ (1+a)（部分增长系数）\n③ 求人均、每单位增长百分之几：\n(a−b)（分子增长率−分母增长率）÷ (1+b)（分母增长系数）\n【结构对比】① A/B × (1+b)/(1+a)；② A/B × (a−b)/(1+a)；③ (a−b)/(1+b)。两个比重公式是一家人，共用分母1+a；平均数增长率才是1+b，且不乘现期比值。\n【字母识别】先写出谁除以谁，分子量A对应增长率a，分母量B对应增长率b。\n【理解锚点】基期比重：部分增长拉高占比，总体增长稀释占比，倒推过去就要反着来。比重差：现在占比减去过去占比，因此继承基期比重的分母1+a。平均数增长率：总量要按照增长后的单位数量重新分摊，所以分母是1+b。\n【实际错因】增长率只能与增长率相减，不能减去现期比重；下降直接代入负数。反推未知增长率时，用对应原公式设未知数解方程，注意移项正负号。","addedOn":"2026-12-01","addedAt":"2026-12-01T20:06:00+08:00"},
- {"id":"marx-278","front":"资料分析：平均数增长率如何计算？如何识别a、b并逆推未知增长率？","back":"平均数增长率＝(a−b)（分子增长率−分母增长率）/(1+b)（分母增长系数）。\n【识别方法】先不看增长率，先写出平均数等于谁除以谁，分子对应a，分母对应b，计算结果对应平均数增长率。\n【理解原理】平均数是把总量摊给每个单位，分母数量发生变化后，自然要按照变化后的数量重新分摊，所以分母是1+b。\n【易错区分】平均数增长率：分母1+b，不乘现期平均数；两期比重差：分母1+a，乘现期比重。\n【实际错因】下降直接代入负数，不改变公式运算符号；逆推时设未知数解方程，注意移项正负号。","addedOn":"2026-12-01","addedAt":"2026-12-01T20:06:00+08:00"},
+ {"id":"marx-277","front":"【两期比重差·公式主卡】已知现期比重和部分、整体增长率，如何求比重升降几个百分点？","back":"现期比重−基期比重＝(A/B)×(a−b)/(1+a)。A是现期部分量，B是现期整体量；a、b分别是部分量、整体量自身同一时期的增长率，下降用负数。原理：现期比重减去基期比重。a>b则比重上升，a<b则下降（各量为正）。注意问的是差几个百分点，不是比重自身增长百分之几；后者用分式增长率（358）。真题速算应用见357。","addedOn":"2026-12-01","addedAt":"2026-12-01T20:06:00+08:00"},
  {"id":"marx-279","front":"资料分析：已知两个部分增长率及总体增长率，如何用十字交叉法求两部分基期量之比和现期量之比？","back":"甲基期量/乙基期量＝|b−R|（乙增率与总体增率之差的绝对值）/|a−R|（甲增率与总体增率之差的绝对值）。R为总体增长率，a、b为甲、乙增长率（两部分增长率不同）。\n十字交叉：甲a ↘ |a−R|（对应乙）；乙b ↗ |b−R|（对应甲）；中间为R。\n【理解原理】像跷跷板一样，重量越大，距离支点越近。因此基期量之比等于各自距离总体增长率的距离之反比。\n【实际错因】十字交叉永远求增长前的比例，而不是固定求去年的比例。问增长前：直接使用结果；问增长后：分别乘以各自增长系数。","addedOn":"2026-12-01","addedAt":"2026-12-01T21:10:00+08:00"},
  {"id":"marx-280","front":"毛泽东思想初步形成、成熟、正式确立的标志分别是什么？","back":"土地革命战争时期初步形成：农村包围城市、武装夺取政权道路；抗日战争时期成熟：新民主主义理论系统形成；1945年中共七大正式确立为党的指导思想。【口诀】形成道路、成熟理论、七大领证。","addedOn":"2026-12-04","addedAt":"2026-12-04T10:52:00+08:00"},
  {"id":"marx-281","front":"马克思主义中国化第一次历史性飞跃的理论成果及历史阶段是什么？","back":"毛泽东思想；在中国革命战争时期形成并发展。","addedOn":"2026-12-04","addedAt":"2026-12-04T10:52:00+08:00"},
@@ -409,9 +408,9 @@ const initialCards=[
  {"id":"marx-353","front":"【思想道德】伟大抗疫精神的20字内涵是什么？如何按医疗救治逻辑理解？","back":"① 救治目标：生命至上。\n② 国内协作：举国同心。\n③ 人员担当：舍生忘死。\n④ 技术方法：尊重科学。\n⑤ 全球关系：命运与共。\n【理解】保护生命→全国协作→人员担当→遵循医学规律→疫情无国界。五组共20字；百折不挠虽语义相关，却不是固定内涵，是红船精神奋斗维度的关键词。","addedOn":"2026-12-12","addedAt":"2026-12-12T14:50:00+08:00"},
  {"id":"marx-354","front":"【思想道德】红船精神的三大内涵是什么？与伟大建党精神有何区别？","back":"2005年6月21日系统阐述。\n① 从无到有（如何建立）：开天辟地、敢为人先的首创精神。\n② 从小到大（如何发展）：坚定理想、百折不挠的奋斗精神。\n③ 价值目的（为了什么）：立党为公、忠诚为民的奉献精神。\n【辨错】“为了人民、服务人民的公仆精神”并非三大固定内涵，应为立党为公、忠诚为民的奉献精神。\n【对照】红船精神三组：首创、奋斗、奉献；伟大建党精神四组：信仰、使命、斗争、忠诚（完整内涵见建党精神卡）。历史背景相通，固定概括不同。","addedOn":"2026-12-12","addedAt":"2026-12-12T14:50:00+08:00"},
  {"id":"marx-355","front":"【思想道德】三牛精神是哪三种牛？各自对应什么内涵？","back":"孺子牛（为谁干）：为民服务、无私奉献。\n拓荒牛（开创新事业）：创新发展、攻坚克难。\n老黄牛（踏实干事业）：艰苦奋斗、吃苦耐劳。\n【识别】孺子牛联想俯首甘为孺子牛；拓荒是开辟新领域；老黄牛重长期踏实奋斗。只有三种牛，勤耕牛不是固定名称。","addedOn":"2026-12-12","addedAt":"2026-12-12T14:50:00+08:00"},
- {"id":"marx-356","front":"【基期比重·公式主卡】已知现期比值及分子、分母增长率，如何求基期比值？","back":"基期比值＝(A/B)×(1+b)/(1+a)。A、B为现期分子、分母；a、b为两者同一基期至现期的增长率。适用于基期比重、基期平均数等分式。原理：分子、分母分别除以各自增长系数，再相除。","addedOn":"2026-12-17","addedAt":"2026-12-17"},
+ {"id":"marx-356","front":"【基期比重·公式主卡】已知现期比重（或平均数）及构成它的两个量各自的增长率，如何求过去的比值？","back":"基期比值＝(A/B)×(1+b)/(1+a)。A、B是现期分子量、分母量；a、b是这两个原始量从同一基期到现期各自的增长率（不是比值的增长率）。例：医生占员工比重，a是医生人数增长率，b是员工总人数增长率。原理：过去医生数＝现在医生数÷(1+a)，过去员工数＝现在员工数÷(1+b)，再相除。求过去占比、过去平均数用此式；若所给的是年均增长率而要求多年前的比值，先换成累计增长率，或将增长倍数分别乘方。下降直接代入负数。","addedOn":"2026-12-17","addedAt":"2026-12-17"},
  {"id":"marx-357","front":"【基期比重·应用01】现期占比8.55%，部分增长6.35%，整体增长5.53%，求基期占比。为什么能用公式？怎样不靠计算器选答案？","back":"给现期占比＋部分、整体同口径增长率，问过去占比，直接用基期比重公式。部分增长较快，基期占比小于8.55%。增长率差0.82个百分点，现期比重与基期之差＝8.55%×0.82%/1.0635＜0.0855个百分点。粗算差约0.07个百分点，基期约8.48%。原选项7.73%、8.48%、8.55%、9.30%，选B。无需精除。","addedOn":"2026-12-17","addedAt":"2026-12-17"},
- {"id":"marx-358","front":"【分式增长率·公式主卡】已知分子增长率a、分母增长率b，如何求分式自身的增长率？使用条件是什么？","back":"r＝(a−b)/(1+b)＝(1+a)/(1+b)−1。a、b对应分子、分母，必须同时间口径；分母及原比值须可定义且原比值不为零。适用于人均、单价等分式的相对增长率，不是两期比重差（百分点）。增长倍数相除再减1。","addedOn":"2026-12-17","addedAt":"2026-12-17"},
+ {"id":"marx-358","front":"【分式增长率·公式主卡】已知构成分式的两个原始量各自的增长率，如何求比值本身的相对增长率？","back":"r＝(a−b)/(1+b)＝(1+a)/(1+b)−1。先写谁除以谁；a是分子量自身增长率，b是分母量自身增长率。例：人均税收＝税收总额÷员工人数，a是税收总额增长率，b是员工人数增长率。适用条件：分子、分母同一起止时间、同一增长口径，分式有定义且原比值不为零。增长倍数相除再减1；同比输入得同比，年均输入得年均。下降直接代负数；逆推未知增长率设未知数解原式，注意移项。不是两期比重差（百分点），不乘现期比值。","addedOn":"2026-12-17","addedAt":"2026-12-17"},
  {"id":"marx-359","front":"【分式增长率·应用01】2019—2023年税收年均增长13.24%，员工人数年均增长10.74%，问人均税收四年累计增长率。为什么可以用分式增长率公式？算完还要做什么？","back":"人均税收＝税收/人数。两个年均增长率对应相同起止年份，可等效为每年乘各自固定增长倍数，故相除后仍得到年均增长倍数。r＝(13.24%−10.74%)/(1+10.74%)≈2.26%（口算2.27%）。这只是人均年均增长率！题问四年累计，须再算(1+r)^4−1。考场约4×2.27%=9.08%，正增长复利使实际略大，选B 9.34%（2.26%是年均陷阱）。","addedOn":"2026-12-17","addedAt":"2026-12-17"}
 ].map(x=>({...x,addedOn:x.addedOn||SEED_DATE,addedAt:x.addedAt||SEED_TIME,status:'active',archivedAt:null,archiveReason:null,history:[],completedStages:[],pendingExtras:[]}));
 let state={version:1,cards:[]};
@@ -447,22 +446,13 @@ function mergeBuiltInCards(){
    existing.front=c.front;existing.back=c.back;changed=true;
   }
  }
- // 合并同一知识模块：保留278的原文与独立历史，仅停止重复排期。
- const combined=state.cards.find(c=>c.id==='marx-277');
- const duplicate=state.cards.find(c=>c.id==='marx-278');
- if(combined&&duplicate&&duplicate.mergedInto!=='marx-277'){
-  if(duplicate.status==='active'){
-   if(combined.status!=='active'){
-    combined.status='active';combined.archivedAt=null;combined.archiveReason=null;
-   }
-   // 两张卡同一D0时，尚未完成的阶段仍由合并卡复习。
-   if(combined.addedOn===duplicate.addedOn){
-    combined.completedStages=combined.completedStages.filter(n=>duplicate.completedStages.includes(n));
-   }
-   combined.pendingExtras=[...new Set([...combined.pendingExtras,...duplicate.pendingExtras])].sort();
-   duplicate.status='archived';duplicate.archivedAt=nowText();duplicate.archiveReason='知识点合并至第277张（保留原复习记录）';
-  }
-  duplicate.mergedInto='marx-277';changed=true;
+ // 去重：旧278的历史随358保存，旧卡不再出现或参与排期；保留所有其他卡的独立排期。
+ const target=state.cards.find(c=>c.id==='marx-358');
+ const redundant=state.cards.find(c=>c.id==='marx-278');
+ if(target&&redundant){
+  target.mergedCardHistory=target.mergedCardHistory||[];
+  if(!target.mergedCardHistory.some(c=>c.id===redundant.id))target.mergedCardHistory.push(structuredClone(redundant));
+  state.cards=state.cards.filter(c=>c.id!=='marx-278');changed=true;
  }
  if(changed)save();
 }
@@ -516,7 +506,7 @@ function futureCount(date){return state.cards.filter(c=>{if(c.status!=='active')
 function renderPlan(){let html='';const today=localDate();for(let i=0;i<14;i++){const d=addDays(today,i);const n=futureCount(d);html+='<div class="day-box '+(i===0?'today':'')+'"><div class="day">'+(i===0?'今天 · ':'')+shortDay(d)+'</div><strong>'+n+' <small>张</small></strong><small>'+(n?'待复习':'无任务')+'</small></div>';}el('planGrid').innerHTML=html;
  const active=state.cards.filter(c=>c.status==='active').sort((a,b)=>a.addedOn.localeCompare(b.addedOn));el('planTable').innerHTML=active.length?active.map((c,i)=>'<div class="item" style="margin-top:9px"><div><span class="pill">#'+(i+1)+'</span> <strong>'+escapeHtml(c.front)+'</strong></div><p>D0：'+escapeHtml(c.addedOn)+'　D1：'+stageDate(c,1)+'　D3：'+stageDate(c,3)+'　D7：'+stageDate(c,7)+'</p>'+(c.pendingExtras.length?'<p>额外加练：'+normalizedExtras(c).join('、')+'</p>':'')+'</div>').join(''):'<p class="subtext">当前没有计划中的卡片。</p>';}
 function historyHTML(c){if(!c.history.length)return '';return '<details class="history"><summary>查看 '+c.history.length+' 次复习记录</summary><ul>'+c.history.map(h=>'<li>'+escapeHtml(h.on)+' · '+(h.rating==='remember'?'记得':h.rating==='forgot'?'不记得':'斩卡')+' · '+(h.stages.length?h.stages.join('+'):'')+(h.extra.length?' 加练':'')+'</li>').join('')+'</ul></details>';}
-const formulaGroups=[{title:'基期比重（基期比值）',ids:['marx-356','marx-357']},{title:'分式增长率（平均数增长率）',ids:['marx-358','marx-359']}];
+const formulaGroups=[{title:'基期比重（基期比值）',ids:['marx-356','marx-357']},{title:'两期比重差（百分点）',ids:['marx-277','marx-357'],shared:['marx-357']},{title:'分式增长率（平均数增长率）',ids:['marx-358','marx-359']}];
 function renderFormulaGroups(){
  const root=el('formulaGroupList');root.replaceChildren();
  const byId=new Map(state.cards.map(c=>[c.id,c]));
@@ -526,7 +516,7 @@ function renderFormulaGroups(){
   for(const id of g.ids){
    const c=byId.get(id);if(!c)continue;
    const d=document.createElement('details');d.className='history';
-   const q=document.createElement('summary');q.textContent=c.front+' · '+(c.status==='active'?'计划中':c.status==='killed'?'已斩卡':'已归档');
+   const q=document.createElement('summary');q.textContent=c.front+(g.shared?.includes(id)?'（共享应用卡，不重复排期）':'')+' · '+(c.status==='active'?'计划中':c.status==='killed'?'已斩卡':'已归档');
    const a=document.createElement('p');a.textContent=c.back;a.style.whiteSpace='pre-wrap';d.append(q,a);block.appendChild(d);
   }
   root.appendChild(block);
@@ -554,7 +544,7 @@ el('snapshotBtn').addEventListener('click',()=>{
  const blob=new Blob([output],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='错题闪卡_完整副本_'+localDate()+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('已生成自带卡片及复习记录的 HTML 副本');
 });
 el('importBtn').addEventListener('click',()=>el('importFile').click());
-el('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.cards)||!parsed.cards.every(validateCard))throw Error('备份格式无效');if(!confirm('确定导入？将用备份替换本设备当前的全部卡片和复习记录。'))return;state={version:1,cards:parsed.cards};save();render();selectTab('all');toast('已成功导入 '+state.cards.length+' 张卡片');}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}});
+el('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.cards)||!parsed.cards.every(validateCard))throw Error('备份格式无效');if(!confirm('确定导入？将用备份替换本设备当前的全部卡片和复习记录。'))return;state={version:1,cards:parsed.cards};mergeBuiltInCards();save();render();selectTab('all');toast('已成功导入 '+state.cards.length+' 张卡片');}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}});
 load();render();
 // 保持页面长期打开时日期也能在重新切回应用后刷新。
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
